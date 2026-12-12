@@ -3,10 +3,10 @@
   "name": "parroquias-osm",
   "title": "Límites del municipio Junín y sus cuatro parroquias (OpenStreetMap)",
   "description": "Polígonos del municipio Junín y de sus parroquias Rubio (201401), La Petrólea (201402), Quinimarí (201403) y Bramón (201404), descargados de OpenStreetMap con scripts/descargar_parroquias_osm.py. Suman unos 308 km². Ningún organismo publica las parroquias como capa abierta; en OSM su fuente declarada es el INE (2014) y el IGVSB.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "created": "2026-12-12",
   "tema": "limites",
-  "estado": "pendiente",
+  "estado": "publicado",
   "keywords": [
     "límites",
     "parroquias",
