@@ -4,14 +4,14 @@ Capas geoespaciales libres del municipio Junín (Táchira, Venezuela) para que e
 investigadores y cualquier persona puedan estudiar el territorio, cruzar datos y hacer
 análisis espaciales.
 
-**Catálogo con mapa:** https://laordev.github.io/JuninData/
+**Catálogo con mapa:** https://junindata.laor.dev
 
 ## Qué hay
 
 | Tema | Conjunto | Fuente | Licencia |
 |---|---|---|---|
 | Límites | [Límite del municipio](datos/limites/municipio-provita/) | IGVSB, vía Geoportal Provita | CC BY 4.0 |
-| Límites | [Municipio y parroquias](datos/limites/parroquias-osm/) (pendiente de descarga) | OpenStreetMap | ODbL 1.0 |
+| Límites | [Municipio y parroquias](datos/limites/parroquias-osm/) | OpenStreetMap | ODbL 1.0 |
 | Población | [Centros poblados, Censo 2011](datos/poblacion/centros-poblados-2011-provita/) | IGVSB/INE, vía Geoportal Provita | CC BY 4.0 |
 
 Cada carpeta trae un `LEEME.md` que explica el conjunto, cómo se obtuvo, cómo citarlo y sus limitaciones.
@@ -64,7 +64,7 @@ AGENTS.md                     reglas para asistentes de IA (CLAUDE.md apunta aqu
 ## Metadatos y CKAN
 
 Cada conjunto describe sus datos en `datapackage.json` ([Frictionless Data Package](https://datapackage.org/)).
-Con ellos se genera [`dcat.jsonld`](https://laordev.github.io/JuninData/dcat.jsonld), un catálogo en el
+Con ellos se genera [`dcat.jsonld`](https://junindata.laor.dev/dcat.jsonld), un catálogo en el
 vocabulario DCAT del W3C. Cuando el proyecto pase a CKAN, la extensión
 [ckanext-dcat](https://docs.ckan.org/projects/ckanext-dcat/en/latest/harvester/) puede cosechar ese archivo
 e importar todos los conjuntos sin rehacer los metadatos.
