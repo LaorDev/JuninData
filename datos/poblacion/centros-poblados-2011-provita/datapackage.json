@@ -1,0 +1,105 @@
+{
+  "profile": "data-package",
+  "name": "centros-poblados-2011-provita",
+  "title": "Centros poblados del municipio Junín con población del censo 2011",
+  "description": "29 centros poblados del municipio Junín con su población, viviendas y hogares según el Censo 2011 del INE, tomados de la capa del IGVSB/INE publicada en el Geoportal Provita. Cada centro poblado es un punto; la ciudad de Rubio aparece como un solo punto.",
+  "version": "1.0.0",
+  "created": "2026-12-12",
+  "tema": "poblacion",
+  "estado": "publicado",
+  "keywords": [
+    "población",
+    "censo 2011",
+    "centros poblados",
+    "INE",
+    "Junín",
+    "Táchira"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Atribución 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Geoportal Provita",
+      "path": "https://geoportal.provita.org.ve/"
+    },
+    {
+      "title": "Instituto Nacional de Estadística (INE), Censo 2011",
+      "path": "http://www.ine.gob.ve/"
+    }
+  ],
+  "atribucion": "Centros poblados y población: IGVSB/INE (Censo 2011), vía Geoportal Provita, CC BY 4.0.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2011",
+    "fin": "2011"
+  },
+  "resources": [
+    {
+      "name": "centros-poblados-geojson",
+      "path": "junin_centros_poblados_2011.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "codigo_ine",
+            "type": "string",
+            "description": "Código del centro poblado en el INE"
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "description": "Nombre del centro poblado"
+          },
+          {
+            "name": "parroquia",
+            "type": "string",
+            "description": "Parroquia según el INE (la parroquia Rubio aparece como 'Junín')"
+          },
+          {
+            "name": "poblacion_2011",
+            "type": "number",
+            "description": "Habitantes en el Censo 2011"
+          },
+          {
+            "name": "viviendas_2011",
+            "type": "number",
+            "description": "Viviendas en el Censo 2011"
+          },
+          {
+            "name": "hogares_2011",
+            "type": "number",
+            "description": "Hogares en el Censo 2011"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "centros-poblados-gpkg",
+      "path": "junin_centros_poblados_2011.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "centros_poblados"
+    }
+  ]
+}

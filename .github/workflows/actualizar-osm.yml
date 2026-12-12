@@ -1,0 +1,47 @@
+# Descarga de nuevo las parroquias desde OpenStreetMap y, si cambiaron,
+# abre un pull request para revisarlas. Se puede lanzar a mano desde la
+# pestaña Actions y además corre solo el día 1 de cada mes.
+name: Actualizar parroquias desde OSM
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12 1 * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Descargar parroquias
+        run: python scripts/descargar_parroquias_osm.py
+      - name: Descartar el GPKG si el GeoJSON no cambió
+        shell: bash
+        run: |
+          f=datos/limites/parroquias-osm/junin_parroquias_osm.geojson
+          if git ls-files --error-unmatch "$f" >/dev/null 2>&1 && git diff --quiet -- "$f"; then
+            echo "Sin cambios en OpenStreetMap."
+            git checkout -- datos/limites/parroquias-osm/
+          fi
+      - name: Validar
+        run: python scripts/validar.py
+      - name: Abrir pull request si hay cambios
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: actualizar/parroquias-osm
+          commit-message: "Actualizar parroquias desde OpenStreetMap"
+          title: "Actualizar parroquias desde OpenStreetMap"
+          body: |
+            Descarga automática de los límites del municipio Junín y sus parroquias desde la API de OpenStreetMap.
+            Revisa en la vista previa del pull request que las geometrías se vean bien antes de aceptarlo.
+          add-paths: datos/limites/parroquias-osm
+          delete-branch: true

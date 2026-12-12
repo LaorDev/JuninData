@@ -1,0 +1,38 @@
+name: Proponer datos
+description: Sugiere una capa o un conjunto de datos para agregar al repositorio.
+title: "[Datos] "
+labels: ["datos"]
+body:
+  - type: markdown
+    attributes:
+      value: "Gracias por proponer datos. Cuanta más información des, más fácil será agregarlos."
+  - type: input
+    id: titulo
+    attributes:
+      label: ¿Qué datos son?
+      placeholder: "Ej.: vías principales de Rubio"
+    validations:
+      required: true
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema
+      options: [limites, poblacion, vialidad, hidrografia, relieve, ambiente, servicios, edificaciones, riesgos, catastro, otro]
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente (enlace o institución)
+    validations:
+      required: true
+  - type: input
+    id: licencia
+    attributes:
+      label: Licencia, si la conoces
+      placeholder: "Ej.: CC BY 4.0, ODbL, datos propios"
+  - type: textarea
+    id: detalles
+    attributes:
+      label: Detalles
+      description: Fecha de los datos, formato, para qué sirven. Puedes arrastrar archivos pequeños aquí.

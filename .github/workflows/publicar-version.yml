@@ -1,0 +1,37 @@
+# Al publicar una versión (Release) en GitHub, adjunta los Shapefile en ZIP
+# y una copia completa de la carpeta datos/.
+name: Adjuntar archivos a la versión
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Etiqueta de una versión ya publicada (por ejemplo v2026.12.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  adjuntar:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.event.release.tag_name || inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.VERSION }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/validar.py
+      - name: Generar Shapefile y copia completa
+        run: python scripts/exportar_shapefile.py
+      - name: Subir los archivos a la versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$VERSION" _publicar/* --clobber

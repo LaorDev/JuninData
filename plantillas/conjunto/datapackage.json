@@ -1,0 +1,64 @@
+{
+  "profile": "data-package",
+  "name": "nombre-de-la-carpeta",
+  "title": "Título claro del conjunto",
+  "description": "Qué contiene, de dónde sale, de qué fecha es y para qué sirve. Menciona sus limitaciones.",
+  "version": "1.0.0",
+  "created": "AAAA-MM-DD",
+  "tema": "limites",
+  "estado": "publicado",
+  "keywords": ["palabra clave", "Junín", "Táchira"],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Atribución 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nombre de la fuente (institución, proyecto o persona)",
+      "path": "https://enlace-a-la-fuente"
+    }
+  ],
+  "atribucion": "Texto exacto que debe usar quien cite estos datos.",
+  "contributors": [
+    {
+      "title": "Tu nombre",
+      "role": "author"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "AAAA",
+    "fin": "AAAA"
+  },
+  "resources": [
+    {
+      "name": "nombre-geojson",
+      "path": "archivo.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "nombre_columna",
+            "type": "string",
+            "description": "Qué significa esta columna"
+          }
+        ]
+      }
+    },
+    {
+      "name": "nombre-gpkg",
+      "path": "archivo.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "nombre_de_la_capa_dentro_del_gpkg"
+    }
+  ]
+}

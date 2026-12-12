@@ -1,0 +1,6 @@
+# Librerías para validar los datos y generar el catálogo.
+# Instalar con:  pip install -r requirements.txt
+geopandas>=1.0
+pyogrio>=0.10
+shapely>=2.0
+pyproj>=3.6

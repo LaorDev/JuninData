@@ -1,0 +1,40 @@
+# Revisa los datos en cada pull request y en cada cambio en main.
+name: Validar datos
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar librerías
+        run: pip install -r requirements.txt
+      - name: Revisar conjuntos de datos
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/validar.py | tee resultado.txt
+      - name: Mostrar el resultado en el resumen
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Resultado de la validación"
+            echo '```'
+            cat resultado.txt 2>/dev/null || echo "La validación no llegó a ejecutarse."
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Probar que el catálogo se genera
+        run: python scripts/generar_catalogo.py

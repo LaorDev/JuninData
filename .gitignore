@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Proyecto JuninData ---
+# Carpetas que generan los scripts (no se suben)
+_sitio/
+_publicar/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Archivos temporales de QGIS y del sistema
+*.gpkg-shm
+*.gpkg-wal
+*.qgs~
+*.qgz~
+.DS_Store
+Thumbs.db
+desktop.ini

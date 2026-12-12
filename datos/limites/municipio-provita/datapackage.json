@@ -1,0 +1,109 @@
+{
+  "profile": "data-package",
+  "name": "municipio-provita",
+  "title": "Límite del municipio Junín (IGVSB, vía Provita)",
+  "description": "Polígono del límite del municipio Junín, estado Táchira, tomado de la capa de límites municipales de Venezuela del Instituto Geográfico de Venezuela Simón Bolívar (IGVSB, 2021) publicada en el Geoportal Provita. Área: 297,6 km² medida en EPSG:2201. OpenStreetMap da unos 308 km² para el mismo municipio: la diferencia todavía no se ha revisado.",
+  "version": "1.0.0",
+  "created": "2026-12-12",
+  "tema": "limites",
+  "estado": "publicado",
+  "keywords": [
+    "límites",
+    "municipio",
+    "Junín",
+    "Táchira",
+    "IGVSB"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Atribución 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Geoportal Provita",
+      "path": "https://geoportal.provita.org.ve/"
+    },
+    {
+      "title": "Instituto Geográfico de Venezuela Simón Bolívar (IGVSB)",
+      "path": "https://www.igvsb.gob.ve/"
+    }
+  ],
+  "atribucion": "Límite municipal: IGVSB (2021), vía Geoportal Provita, CC BY 4.0.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2021",
+    "fin": "2021"
+  },
+  "resources": [
+    {
+      "name": "municipio-geojson",
+      "path": "junin_municipio_provita.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "nombre",
+            "type": "string",
+            "description": "Nombre del municipio"
+          },
+          {
+            "name": "estado",
+            "type": "string",
+            "description": "Estado al que pertenece"
+          },
+          {
+            "name": "cod_estado",
+            "type": "string",
+            "description": "Código del estado (Táchira = 20)"
+          },
+          {
+            "name": "cod_municipio",
+            "type": "string",
+            "description": "Código del municipio dentro del estado (Junín = 14)"
+          },
+          {
+            "name": "ubigeo",
+            "type": "string",
+            "description": "Código estado + municipio"
+          },
+          {
+            "name": "area_km2",
+            "type": "number",
+            "description": "Área en km², calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "municipio-gpkg",
+      "path": "junin_municipio_provita.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "municipio_junin"
+    }
+  ]
+}

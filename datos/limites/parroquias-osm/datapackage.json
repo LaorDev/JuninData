@@ -1,0 +1,137 @@
+{
+  "profile": "data-package",
+  "name": "parroquias-osm",
+  "title": "Límites del municipio Junín y sus cuatro parroquias (OpenStreetMap)",
+  "description": "Polígonos del municipio Junín y de sus parroquias Rubio (201401), La Petrólea (201402), Quinimarí (201403) y Bramón (201404), descargados de OpenStreetMap con scripts/descargar_parroquias_osm.py. Suman unos 308 km². Ningún organismo publica las parroquias como capa abierta; en OSM su fuente declarada es el INE (2014) y el IGVSB.",
+  "version": "0.1.0",
+  "created": "2026-12-12",
+  "tema": "limites",
+  "estado": "pendiente",
+  "keywords": [
+    "límites",
+    "parroquias",
+    "OpenStreetMap",
+    "Junín",
+    "Táchira",
+    "Rubio"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap: relación del municipio Junín (3324562)",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    },
+    {
+      "title": "OpenStreetMap: parroquia Rubio (3406490)",
+      "path": "https://www.openstreetmap.org/relation/3406490"
+    },
+    {
+      "title": "OpenStreetMap: parroquia La Petrólea (3450155)",
+      "path": "https://www.openstreetmap.org/relation/3450155"
+    },
+    {
+      "title": "OpenStreetMap: parroquia Quinimarí (3450156)",
+      "path": "https://www.openstreetmap.org/relation/3450156"
+    },
+    {
+      "title": "OpenStreetMap: parroquia Bramón (3450154)",
+      "path": "https://www.openstreetmap.org/relation/3450154"
+    },
+    {
+      "title": "Derechos de autor y licencia de OpenStreetMap",
+      "path": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "resources": [
+    {
+      "name": "parroquias-geojson",
+      "path": "junin_parroquias_osm.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "nombre",
+            "type": "string",
+            "description": "Nombre del municipio o la parroquia"
+          },
+          {
+            "name": "nivel",
+            "type": "string",
+            "description": "'municipio' o 'parroquia'"
+          },
+          {
+            "name": "admin_level",
+            "type": "integer",
+            "description": "Nivel administrativo en OSM (6 = municipio, 7 = parroquia)"
+          },
+          {
+            "name": "ubigeo",
+            "type": "string",
+            "description": "Código UBIGEO del INE"
+          },
+          {
+            "name": "area_km2_aprox",
+            "type": "number",
+            "description": "Área aproximada en km² (cálculo simple; para medir usa EPSG:2201)"
+          },
+          {
+            "name": "osm_id",
+            "type": "integer",
+            "description": "Id de la relación en OpenStreetMap"
+          },
+          {
+            "name": "osm_version",
+            "type": "integer",
+            "description": "Versión de la relación al descargarla"
+          },
+          {
+            "name": "osm_fecha",
+            "type": "string",
+            "description": "Fecha de la última edición en OSM"
+          },
+          {
+            "name": "fuente_nombre",
+            "type": "string",
+            "description": "Fuente del nombre declarada en OSM"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          },
+          {
+            "name": "fecha_descarga",
+            "type": "date",
+            "description": "Día en que se descargó de OpenStreetMap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "parroquias-gpkg",
+      "path": "junin_parroquias_osm.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "parroquias"
+    }
+  ]
+}
