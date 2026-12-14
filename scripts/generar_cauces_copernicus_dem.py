@@ -1,42 +1,59 @@
 """
 Genera la red de cauces (ríos y quebradas) del municipio Junín (Táchira,
-Venezuela) a partir del modelo de elevación Copernicus DEM GLO-30 (30 m) y la
-guarda en GeoJSON y GeoPackage (EPSG:4326).
+Venezuela) a partir del modelo de elevación Copernicus DEM GLO-30, la ajusta
+con una imagen Sentinel-2 y las edificaciones, y la guarda en GeoJSON y
+GeoPackage (EPSG:4326).
 
 Uso (desde la raíz del repositorio):
     pip install -r requirements.txt
     python scripts/generar_cauces_copernicus_dem.py
 
-Qué hace, paso a paso (análisis hidrológico clásico, sin ML):
-    1. Lee del DEM de Copernicus solo una ventana alrededor de Junín, con un
-       margen para no cortar el agua que llega desde fuera del municipio.
-    2. Rellena hoyos y zonas planas del DEM para que el agua siempre pueda
-       correr hacia algún lado.
-    3. Calcula hacia dónde corre el agua en cada celda (dirección D8) y cuántas
-       celdas drenan hacia cada una (acumulación de flujo).
-    4. Marca como cauce toda celda que recibe agua de más de AREA_MINIMA_KM2.
-    5. Calcula el orden de Strahler (1 = quebrada de cabecera; sube cuando se
-       juntan dos del mismo orden) y recorta la red al municipio.
+Qué hace, paso a paso:
+    1. Lee del DEM de Copernicus (30 m) una ventana alrededor de Junín, con un
+       margen para contar el agua que llega desde fuera, y la pasa a una grilla
+       de 10 m en UTM 18N (la misma de Sentinel-2).
+    2. Ajusta el relieve en las zonas urbanas con lo que se ve desde el
+       satélite (scripts/imagen_sentinel2.py y la capa de edificaciones):
+         - las manzanas construidas se suben ALTURA_BARRERA_M, porque el agua
+           no corre por encima de las casas;
+         - los corredores de vegetación de ribera dentro de la ciudad (NDVI
+           alto) se bajan PROFUNDIDAD_CAUCE_M, porque ahí suele estar el río.
+       Fuera de la ciudad el DEM se usa tal cual: en montaña es confiable y
+       bajo el bosque el satélite no ve el agua.
+    3. Rellena hoyos y zonas planas, calcula la dirección del flujo (D8) y la
+       acumulación de flujo, y marca como cauce toda celda que drena más de
+       AREA_MINIMA_KM2. Calcula el orden de Strahler.
+    4. Revisa cada tramo contra la imagen: los tramos pequeños (orden 1 y 2)
+       que corren sobre manzanas construidas sin vegetación de ribera se
+       eliminan, porque esas quebradas ya no existen o van entubadas.
+    5. Recorta la red al municipio con un margen de MARGEN_LIMITE_M, para no
+       perder los ríos que marcan el límite (como el Quinimarí) cuando la
+       línea del límite no coincide exactamente con el río. En ese margen solo
+       se conservan los ríos de orden 3 o más.
 
-Los cauces son una estimación a partir del relieve: no son el cauce medido en
-campo. En zonas planas o urbanas (centro de Rubio) pueden desviarse decenas de
-metros del cauce real.
-
-Licencia de esta capa: CC BY 4.0, con el aviso obligatorio de Copernicus DEM:
+Licencia de esta capa: CC BY 4.0, con el aviso obligatorio de Copernicus:
     produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
     Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
-    Union and ESA; all rights reserved.
+    Union and ESA; all rights reserved. Contains modified Copernicus Sentinel
+    data 2025-2026.
 """
 import datetime
 import json
+import subprocess
+import sys
 import tempfile
+import warnings
 from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
 import rasterio
 from pysheds.grid import Grid
-from rasterio.windows import from_bounds
+from rasterio.enums import Resampling
+from rasterio.features import rasterize
+from rasterio.transform import from_origin
+from rasterio.warp import reproject
+from scipy import ndimage
 from shapely.affinity import translate
 from shapely.geometry import shape
 
@@ -47,64 +64,109 @@ if not hasattr(np, "in1d"):
 
 RAIZ = Path(__file__).resolve().parent.parent
 LIMITE = RAIZ / "datos" / "limites" / "municipio-provita" / "junin_municipio_provita.geojson"
+EDIFICACIONES = (RAIZ / "datos" / "edificaciones" / "edificaciones-google-open-buildings"
+                 / "junin_edificaciones_google.gpkg")
+IMAGEN_S2 = RAIZ / "_imagenes" / "sentinel2_junin.tif"
 CARPETA = RAIZ / "datos" / "hidrografia" / "cauces-copernicus-dem"
 NOMBRE = "junin_cauces_copernicus_dem"
 
 # Mosaico de 1 x 1 grado que contiene a Junín (latitud 7 a 8 N, longitud 73 a 72 O).
-URL = ("https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_W073_00_DEM/"
-       "Copernicus_DSM_COG_10_N07_00_W073_00_DEM.tif")
+URL_DEM = ("https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_W073_00_DEM/"
+           "Copernicus_DSM_COG_10_N07_00_W073_00_DEM.tif")
+CRS_TRABAJO = "EPSG:32618"  # UTM 18N, la grilla de Sentinel-2
+CELDA_M = 10
 
-# Margen alrededor del municipio, en grados (0,1 grados son unos 11 km).
-MARGEN = 0.1
-# Una celda es cauce si drena más de 0,5 km². Con menos, salen surcos que solo
-# llevan agua cuando llueve; con más, se pierden quebradas pequeñas.
-AREA_MINIMA_KM2 = 0.5
+# --- Parámetros (ajústalos y vuelve a correr el script) ---
+MARGEN_HIDROLOGIA_M = 5000  # margen para contar el agua que llega desde fuera
+MARGEN_LIMITE_M = 500  # margen alrededor del límite municipal al recortar
+ORDEN_MINIMO_MARGEN = 3  # en ese margen solo se dejan ríos de este orden o mayor
+AREA_MINIMA_KM2 = 0.5  # una celda es cauce si drena más que esto
+# Zona urbana: celdas con más de DENSIDAD_URBANA de su entorno (RADIO_URBANO_M) construido.
+RADIO_URBANO_M = 50
+DENSIDAD_URBANA = 0.20
+NDVI_RIBERA = 0.50  # vegetación de ribera dentro de la ciudad
+ALTURA_BARRERA_M = 3.0
+PROFUNDIDAD_CAUCE_M = 3.0
+# Un tramo de orden 1 o 2 se elimina si más de esta fracción corre por zona
+# construida y su NDVI medio es menor que NDVI_RIBERA.
+FRACCION_URBANA_MAX = 0.5
 
-LICENCIA = "CC BY 4.0, derivado de Copernicus DEM GLO-30"
+LICENCIA = "CC BY 4.0, derivado de Copernicus DEM GLO-30 y Sentinel-2"
 
 
-def leer_dem(caja, destino):
-    """Copia a un GeoTIFF local solo la ventana del DEM que necesitamos."""
-    oeste, sur, este, norte = caja
-    with rasterio.open(URL) as src:
-        ventana = from_bounds(oeste - MARGEN, sur - MARGEN, este + MARGEN, norte + MARGEN,
-                              transform=src.transform).round_offsets().round_lengths()
-        datos = src.read(1, window=ventana)
-        perfil = src.profile | {"driver": "GTiff", "height": datos.shape[0], "width": datos.shape[1],
-                                "transform": src.window_transform(ventana), "tiled": False,
-                                "compress": None, "nodata": -9999}
-    with rasterio.open(destino, "w", **perfil) as dst:
-        dst.write(datos, 1)
+def grilla_trabajo(caja_utm):
+    """Transformación y tamaño de la grilla de 10 m que cubre la caja (en UTM)."""
+    x0, y0, x1, y1 = caja_utm
+    x0, y1 = np.floor(x0 / CELDA_M) * CELDA_M, np.ceil(y1 / CELDA_M) * CELDA_M
+    ancho, alto = int(np.ceil((x1 - x0) / CELDA_M)), int(np.ceil((y1 - y0) / CELDA_M))
+    return from_origin(x0, y1, CELDA_M, CELDA_M), (alto, ancho)
+
+
+def a_grilla(ruta, banda, transformacion, forma, remuestreo=Resampling.bilinear):
+    """Lee una banda de un raster y la pasa a la grilla de trabajo."""
+    destino = np.full(forma, np.nan, dtype="float32")
+    with rasterio.open(ruta) as src:
+        reproject(rasterio.band(src, banda), destino, dst_transform=transformacion, dst_crs=CRS_TRABAJO,
+                  resampling=remuestreo, dst_nodata=np.nan)
+    return destino
+
+
+def ajustar_con_satelite(dem, transformacion, forma):
+    """Sube las manzanas construidas y baja los corredores de ribera urbanos."""
+    if not IMAGEN_S2.exists():
+        print("No existe la imagen Sentinel-2; se crea ahora (tarda unos minutos)...", flush=True)
+        subprocess.run([sys.executable, str(RAIZ / "scripts" / "imagen_sentinel2.py")], check=True)
+    rojo = a_grilla(IMAGEN_S2, 2, transformacion, forma, Resampling.nearest)
+    nir = a_grilla(IMAGEN_S2, 3, transformacion, forma, Resampling.nearest)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        ndvi = np.where(rojo + nir > 0, (nir - rojo) / (nir + rojo), np.nan)
+
+    edificios = gpd.read_file(EDIFICACIONES).to_crs(CRS_TRABAJO)
+    construido = rasterize(((g, 1) for g in edificios.geometry), out_shape=forma,
+                           transform=transformacion, fill=0, dtype="uint8")
+    lado = 2 * (RADIO_URBANO_M // CELDA_M) + 1
+    densidad = ndimage.uniform_filter(construido.astype("float32"), size=lado)
+    urbano = densidad > DENSIDAD_URBANA
+    ribera = urbano & (ndvi >= NDVI_RIBERA) & (construido == 0)
+
+    ajustado = dem.copy()
+    ajustado[urbano & ~ribera] += ALTURA_BARRERA_M
+    ajustado[ribera] -= PROFUNDIDAD_CAUCE_M
+    print(f"  zona urbana: {urbano.sum() * CELDA_M**2 / 1e6:.1f} km²; "
+          f"corredores de ribera: {ribera.sum() * CELDA_M**2 / 1e6:.2f} km²")
+    return ajustado, ndvi, urbano
 
 
 def main():
-    limite = gpd.read_file(LIMITE).to_crs("EPSG:4326")
+    warnings.filterwarnings("ignore", category=RuntimeWarning)
+    limite = gpd.read_file(LIMITE).to_crs(CRS_TRABAJO)
     municipio = limite.geometry.union_all()
+    zona = municipio.buffer(MARGEN_LIMITE_M)
+    transformacion, forma = grilla_trabajo(municipio.buffer(MARGEN_HIDROLOGIA_M).bounds)
+    print(f"Grilla de trabajo: {forma[1]} x {forma[0]} celdas de {CELDA_M} m", flush=True)
+
+    print("Leyendo el DEM de Copernicus...", flush=True)
+    dem = a_grilla(URL_DEM, 1, transformacion, forma)
+    print("Ajustando el relieve urbano con Sentinel-2 y las edificaciones...", flush=True)
+    dem, ndvi, urbano = ajustar_con_satelite(dem, transformacion, forma)
 
     with tempfile.TemporaryDirectory() as tmp:
-        ruta_dem = Path(tmp) / "dem.tif"
-        print("Leyendo el DEM de Copernicus alrededor de Junín...", flush=True)
-        leer_dem(municipio.bounds, ruta_dem)
-        grid = Grid.from_raster(str(ruta_dem))
-        dem = grid.read_raster(str(ruta_dem))
+        ruta = Path(tmp) / "dem.tif"
+        perfil = {"driver": "GTiff", "height": forma[0], "width": forma[1], "count": 1, "dtype": "float32",
+                  "crs": CRS_TRABAJO, "transform": transformacion, "nodata": -9999}
+        with rasterio.open(ruta, "w", **perfil) as dst:
+            dst.write(np.nan_to_num(dem, nan=-9999).astype("float32"), 1)
+        grid = Grid.from_raster(str(ruta))
+        dem_ps = grid.read_raster(str(ruta))
 
-    print("Corrigiendo el DEM y calculando la acumulación de flujo...", flush=True)
-    dem = grid.fill_pits(dem)
-    dem = grid.fill_depressions(dem)
-    dem = grid.resolve_flats(dem)
-    direccion = grid.flowdir(dem)
+    print("Corrigiendo el DEM y calculando la acumulación de flujo (tarda unos minutos)...", flush=True)
+    dem_ps = grid.resolve_flats(grid.fill_depressions(grid.fill_pits(dem_ps)))
+    direccion = grid.flowdir(dem_ps)
     acumulacion = grid.accumulation(direccion)
-
-    # Área de una celda en km² (las celdas miden 1 segundo de arco; a 7,6° N
-    # son unos 30,6 m de norte a sur y 30,6 x cos(latitud) de este a oeste).
-    latitud = (municipio.bounds[1] + municipio.bounds[3]) / 2
-    lado_ns = abs(grid.affine.e) * 111_320
-    lado_eo = abs(grid.affine.a) * 111_320 * np.cos(np.radians(latitud))
-    km2_celda = lado_ns * lado_eo / 1e6
-    umbral = AREA_MINIMA_KM2 / km2_celda
+    km2_celda = CELDA_M * CELDA_M / 1e6
+    es_cauce = acumulacion > AREA_MINIMA_KM2 / km2_celda
 
     print("Trazando cauces y orden de Strahler...", flush=True)
-    es_cauce = acumulacion > umbral
     orden = grid.stream_order(direccion, es_cauce)
     red = grid.extract_river_network(direccion, es_cauce)
 
@@ -113,28 +175,43 @@ def main():
         linea = shape(f["geometry"])
         if linea.length == 0:
             continue
-        # Orden y área drenada en un vértice central del tramo (los extremos
-        # caen en las confluencias, donde el valor ya es el del tramo siguiente).
-        x, y = linea.coords[len(linea.coords) // 2]
-        # Fila y columna de la celda de ese vértice (pysheds pone los vértices en
-        # la esquina superior izquierda de cada celda, por eso se redondea).
-        col = int(round((x - grid.affine.c) / grid.affine.a))
-        fila = int(round((y - grid.affine.f) / grid.affine.e))
-        # Mueve la línea medio píxel para que pase por el centro de las celdas.
-        linea = translate(linea, xoff=grid.affine.a / 2, yoff=grid.affine.e / 2)
+        # pysheds pone los vértices en la esquina de cada celda: se mueve la
+        # línea medio píxel para que pase por el centro.
+        linea = translate(linea, xoff=CELDA_M / 2, yoff=-CELDA_M / 2)
+        if not linea.intersects(zona):
+            continue
+        cols = ((np.array(linea.xy[0]) - transformacion.c) / CELDA_M).astype(int)
+        filas = ((transformacion.f - np.array(linea.xy[1])) / CELDA_M).astype(int)
+        medio = len(cols) // 2  # los extremos caen en las confluencias
         tramos.append({
-            "orden_strahler": int(orden[fila, col]),
-            "area_drenada_km2": round(float(acumulacion[fila, col]) * km2_celda, 2),
+            "orden_strahler": int(orden[filas[medio], cols[medio]]),
+            "area_drenada_km2": round(float(acumulacion[filas[medio], cols[medio]]) * km2_celda, 2),
+            "fraccion_urbana": round(float(urbano[filas, cols].mean()), 2),
+            "ndvi_medio": round(float(np.nanmean(ndvi[filas, cols])), 3),
             "geometry": linea,
         })
-    capa = gpd.GeoDataFrame(tramos, crs="EPSG:4326")
-    capa = gpd.clip(capa, municipio).explode(index_parts=False)
+    capa = gpd.GeoDataFrame(tramos, crs=CRS_TRABAJO)
+
+    # Quebradas pequeñas que cruzan manzanas sin vegetación de ribera: no existen o van entubadas.
+    sin_evidencia = ((capa["orden_strahler"] <= 2) & (capa["fraccion_urbana"] > FRACCION_URBANA_MAX)
+                     & (capa["ndvi_medio"] < NDVI_RIBERA))
+    print(f"  {sin_evidencia.sum()} tramos urbanos sin evidencia en la imagen, eliminados "
+          f"({capa.loc[sin_evidencia].length.sum() / 1000:.1f} km)")
+    capa = capa[~sin_evidencia]
+
+    capa = gpd.clip(capa, zona).explode(index_parts=False)
     capa = capa[capa.geom_type == "LineString"].copy()
+    capa["dentro_del_limite"] = capa.geometry.map(lambda g: g.intersection(municipio).length / g.length > 0.5)
     capa["longitud_m"] = capa.to_crs("EPSG:2201").length.round(1)
     capa = capa[capa["longitud_m"] > 1]
-    capa["fuente"] = "Copernicus DEM GLO-30"
+    # Del margen fuera del límite solo se conservan los ríos principales (orden 3 o
+    # más), como el Quinimarí; las quebradas pequeñas de afuera son de otros municipios.
+    capa = capa[capa["dentro_del_limite"] | (capa["orden_strahler"] >= ORDEN_MINIMO_MARGEN)]
+    capa["fuente"] = "Copernicus DEM GLO-30, ajustado con Sentinel-2 2025-2026 y Open Buildings"
     capa["licencia"] = LICENCIA
-    capa = capa[["orden_strahler", "area_drenada_km2", "longitud_m", "fuente", "licencia", "geometry"]]
+    capa = capa[["orden_strahler", "area_drenada_km2", "longitud_m", "fraccion_urbana", "ndvi_medio",
+                 "dentro_del_limite", "fuente", "licencia", "geometry"]]
+    capa = capa.to_crs("EPSG:4326")
     capa = capa.sort_values(["orden_strahler", "area_drenada_km2"], ascending=False).reset_index(drop=True)
 
     CARPETA.mkdir(parents=True, exist_ok=True)
@@ -142,7 +219,9 @@ def main():
     capa.to_file(CARPETA / f"{NOMBRE}.gpkg", driver="GPKG", layer="cauces_copernicus_dem")
 
     print(f"Tramos de cauce: {len(capa)}")
-    print(f"Longitud total: {capa['longitud_m'].sum() / 1000:.1f} km")
+    print(f"Longitud total: {capa['longitud_m'].sum() / 1000:.1f} km "
+          f"({capa.loc[~capa['dentro_del_limite'], 'longitud_m'].sum() / 1000:.1f} km en el margen de "
+          f"{MARGEN_LIMITE_M} m fuera del límite)")
     for orden_s, km in (capa.groupby("orden_strahler")["longitud_m"].sum() / 1000).items():
         print(f"  orden {orden_s}: {km:.1f} km")
     paquete = CARPETA / "datapackage.json"

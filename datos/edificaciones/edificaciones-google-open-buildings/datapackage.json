@@ -1,9 +1,9 @@
 {
   "profile": "data-package",
   "name": "edificaciones-google-open-buildings",
-  "title": "Edificaciones de Junín detectadas con ML (Google Open Buildings v3)",
-  "description": "52.569 huellas (polígonos) de edificaciones del municipio Junín, estado Táchira, detectadas por Google Research con un modelo de aprendizaje automático sobre imágenes de satélite de alta resolución (versión 3, inferencia de mayo de 2023). Solo se incluyen las detecciones con confianza de 0,65 o más y cuyo centro cae dentro del límite municipal del IGVSB. No proviene de OpenStreetMap ni de Google Maps. Hay errores: techos unidos, edificios que faltan bajo árboles o nubes y algunas detecciones falsas; usa la columna 'confianza' para filtrar.",
-  "version": "1.0.0",
+  "title": "Edificaciones de Junín detectadas con ML y verificadas con satélite (Google Open Buildings)",
+  "description": "43.332 huellas (polígonos) de edificaciones del municipio Junín, estado Táchira. Parten de Google Open Buildings v3 (detección con ML sobre imágenes de alta resolución, inferencia de mayo de 2023) y se revisaron contra dos fuentes satelitales: Open Buildings 2.5D Temporal 2023 (presencia y altura de edificios estimadas desde Sentinel-2) y una imagen Sentinel-2 sin nubes de 2025-2026 (NDVI). Se unieron las piezas de edificios grandes partidos (por ejemplo, la iglesia de Rubio), se eliminaron las piezas sueltas de menos de 20 m² y 2.163 detecciones que los satélites no confirman. No proviene de OpenStreetMap ni de Google Maps.",
+  "version": "1.1.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",
   "tema": "edificaciones",
@@ -15,7 +15,9 @@
     "imágenes de satélite",
     "Junín",
     "Rubio",
-    "Táchira"
+    "Táchira",
+    "Sentinel-2",
+    "altura de edificios"
   ],
   "licenses": [
     {
@@ -34,11 +36,19 @@
       "path": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_6_gzip_no_header/8e67_buildings.csv.gz"
     },
     {
+      "title": "Google Open Buildings 2.5D Temporal (2023)",
+      "path": "https://sites.research.google/gr/open-buildings/temporal"
+    },
+    {
+      "title": "Copernicus Sentinel-2 L2A (archivo público en AWS)",
+      "path": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+    },
+    {
       "title": "Límite municipal: IGVSB (2021), vía Geoportal Provita",
       "path": "https://geoportal.provita.org.ve/"
     }
   ],
-  "atribucion": "Edificaciones: Google Open Buildings v3 (Sirko et al., 2021), CC BY 4.0. https://sites.research.google/open-buildings/",
+  "atribucion": "Edificaciones: Google Open Buildings v3 y 2.5D Temporal (CC BY 4.0), revisadas por JuninData. Contains modified Copernicus Sentinel data 2025-2026. https://sites.research.google/open-buildings/",
   "contributors": [
     {
       "title": "Alejo",
@@ -65,17 +75,42 @@
           {
             "name": "plus_code",
             "type": "string",
-            "description": "Código Plus (Open Location Code) del centro del edificio; sirve como identificador"
+            "description": "Código Plus (Open Location Code) del edificio; en edificios unidos, el de una de sus piezas"
           },
           {
             "name": "confianza",
             "type": "number",
-            "description": "Confianza del modelo, de 0,65 a 1. Con 0,75 o más hay menos detecciones falsas"
+            "description": "Confianza del modelo de Open Buildings v3 (0,65 a 1). En edificios unidos, la mayor de sus piezas"
           },
           {
             "name": "area_m2",
             "type": "number",
             "description": "Área del techo en m², calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "altura_m",
+            "type": "number",
+            "description": "Altura estimada en metros por Open Buildings Temporal 2023 (resolución efectiva ~4 m; orientativa)"
+          },
+          {
+            "name": "presencia_2023",
+            "type": "number",
+            "description": "Probabilidad de edificio en ese punto según Open Buildings Temporal 2023 (0 a 1)"
+          },
+          {
+            "name": "ndvi",
+            "type": "number",
+            "description": "Índice de vegetación (NDVI) de Sentinel-2 2025-2026 en el edificio; valores altos indican vegetación"
+          },
+          {
+            "name": "piezas_unidas",
+            "type": "integer",
+            "description": "Cuántos polígonos originales forman este edificio (1 = no se unió nada)"
+          },
+          {
+            "name": "verificacion",
+            "type": "string",
+            "description": "'alta': confianza >= 0,75 y presencia_2023 >= 0,5. 'media': lo confirma una sola fuente"
           },
           {
             "name": "fuente",
