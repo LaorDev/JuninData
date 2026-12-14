@@ -18,6 +18,10 @@ análisis espaciales.
 | Hidrografía | [Ríos y quebradas](datos/hidrografia/rios-osm/) | OpenStreetMap | ODbL 1.0 |
 | Vialidad | [Vías](datos/vialidad/vias-osm/) | OpenStreetMap | ODbL 1.0 |
 | Hidrografía | [Quebradas estimadas a partir del relieve (aproximación)](datos/hidrografia/cauces-copernicus-dem-osm/) | Copernicus DEM GLO-30, Sentinel-2; recorte con límite OSM | ODbL 1.0 + aviso Copernicus |
+| Relieve | [Curvas de nivel cada 20 m](datos/relieve/curvas-nivel-copernicus-dem-osm/) | Copernicus DEM GLO-30; recorte con límite OSM | ODbL 1.0 + aviso Copernicus |
+| Relieve | [Pendiente y orientación del terreno](datos/relieve/pendientes-copernicus-dem-osm/) (polígonos y GeoTIFF) | Copernicus DEM GLO-30; recorte con límite OSM | ODbL 1.0 + aviso Copernicus |
+| Riesgos | [Zonas inundables aproximadas (estimación con HAND, no oficial)](datos/riesgos/zonas-inundables-hand-osm/) | Copernicus DEM GLO-30 y ríos de OSM | ODbL 1.0 + aviso Copernicus |
+| Clima | [Lluvia y temperatura mensual por parroquia, desde 1981](datos/clima/clima-mensual-chirps-era5-osm/) | CHIRPS, ERA5-Land (Open-Meteo); parroquias de OSM | ODbL 1.0 + avisos CHIRPS y Copernicus |
 
 Cada carpeta trae un `LEEME.md` que explica el conjunto, cómo se obtuvo, cómo citarlo y sus limitaciones.
 
@@ -32,6 +36,8 @@ Cada carpeta trae un `LEEME.md` que explica el conjunto, cómo se obtuvo, cómo 
 
 - **GeoJSON** (`.geojson`): texto, se abre en cualquier programa y en la web.
 - **GeoPackage** (`.gpkg`): el formato recomendado para QGIS.
+- **GeoTIFF** (`.tif`): rásters como la elevación, la pendiente o el índice HAND.
+- **CSV** (`.csv`): tablas, como la serie mensual de lluvia y temperatura.
 - **Shapefile**: solo en los Releases, porque recorta los nombres de columna a 10 caracteres.
   Cada ZIP trae `campos.csv` con los nombres completos.
 - Todo se publica en **EPSG:4326** (WGS 84, latitud/longitud). Junín está en la zona UTM 18N: para
@@ -41,11 +47,11 @@ Cada carpeta trae un `LEEME.md` que explica el conjunto, cómo se obtuvo, cómo 
 
 ```
 datos/
-  <tema>/                     limites, poblacion, vialidad, hidrografia...
+  <tema>/                     limites, poblacion, relieve, clima, riesgos...
     <conjunto>-<fuente>/
       datapackage.json        metadatos (Frictionless Data Package)
       LEEME.md                explicación para personas
-      *.geojson, *.gpkg       los datos, en EPSG:4326
+      *.geojson, *.gpkg, *.tif  los datos, en EPSG:4326 (y tablas *.csv)
 scripts/
   validar.py                  revisa todos los conjuntos (lo usa GitHub Actions)
   generar_catalogo.py         arma el sitio web y el catálogo DCAT
@@ -54,6 +60,9 @@ scripts/
   descargar_edificaciones_google.py  edificaciones de Google Open Buildings (ML)
   descargar_cobertura_worldcover.py  cobertura del suelo de ESA WorldCover
   generar_cauces_copernicus_dem.py   cauces calculados desde el Copernicus DEM
+  generar_relieve_copernicus_dem.py  curvas de nivel, pendiente y orientación
+  generar_zonas_inundables_hand.py   zonas inundables aproximadas (índice HAND)
+  generar_clima_parroquias.py        lluvia CHIRPS y temperatura ERA5-Land por parroquia
 sitio/                        página del catálogo (HTML, CSS y JavaScript)
 plantillas/conjunto/          plantilla para agregar un conjunto nuevo
 .github/workflows/            automatizaciones

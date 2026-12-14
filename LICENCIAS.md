@@ -6,7 +6,7 @@ indicada en su `LEEME.md` y en el campo `licenses` de su `datapackage.json`.
 | Licencia | Conjuntos | Qué permite | Qué exige |
 |---|---|---|---|
 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | Datos de Provita (IGVSB, INE) | Usar, modificar y redistribuir, también con fines comerciales | Citar la fuente («Cómo citarlo» en cada LEEME) |
-| [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | Datos de OpenStreetMap y capas recortadas con el límite municipal de OSM (edificaciones de Google Open Buildings, cobertura ESA WorldCover, cauces del Copernicus DEM) | Usar, modificar y redistribuir | Citar «© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright» y, si publicas una base de datos derivada, publicarla también con ODbL |
+| [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | Datos de OpenStreetMap y capas recortadas con el límite municipal de OSM (edificaciones de Google Open Buildings, cobertura ESA WorldCover, cauces, relieve y zonas inundables del Copernicus DEM, clima por parroquia de CHIRPS y ERA5-Land) | Usar, modificar y redistribuir | Citar «© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright» y, si publicas una base de datos derivada, publicarla también con ODbL |
 
 ### Copernicus (Sentinel y DEM)
 
@@ -17,6 +17,15 @@ debe llevar el aviso de su fuente:
 - Copernicus DEM GLO-30: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
   and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved»,
   más la exención de responsabilidad que trae el LEEME de `hidrografia/cauces-copernicus-dem-osm`.
+
+### Clima (CHIRPS, ERA5-Land y Open-Meteo)
+
+- CHIRPS (Climate Hazards Center, UC Santa Barbara) es de dominio público (CC0). Se cita: Funk, C. et al.
+  (2015). The climate hazards infrared precipitation with stations. *Scientific Data* 2, 150066.
+- ERA5-Land (Copernicus Climate Change Service / ECMWF): «Contains modified Copernicus Climate Change
+  Service information [año]».
+- Open-Meteo, el servicio con el que se descarga ERA5-Land, publica sus datos con CC BY 4.0: se cita
+  «Open-Meteo.com».
 
 El aviso va en la `atribucion` y en el `LEEME.md` de cada conjunto, junto a la licencia del conjunto.
 
