@@ -43,6 +43,10 @@ Cada carpeta trae un `LEEME.md` que explica el conjunto, cómo se obtuvo, cómo 
 - Todo se publica en **EPSG:4326** (WGS 84, latitud/longitud). Junín está en la zona UTM 18N: para
   **medir** áreas y distancias, reproyecta a **EPSG:2201** (REGVEN / UTM 18N).
 
+> **Windows con PostGIS:** si un script da un error de PROJ o dice que un GeoTIFF no está en EPSG:4326,
+> la variable `PROJ_LIB` apunta a una versión vieja de PROJ. Ver la nota en el LEEME de
+> `datos/clima/clima-mensual-chirps-era5-osm`.
+
 ## Cómo está organizado
 
 ```
