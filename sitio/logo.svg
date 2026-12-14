@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JuninData">
+  <!-- Logo de JuninData: fachada de la Iglesia Santa Bárbara de Rubio (licencia MIT, como el sitio). -->
+  <title>JuninData</title>
+  <defs>
+    <mask id="huecos">
+      <rect width="64" height="64" fill="#fff"/>
+      <!-- rosetón y tres arcos ojivales, recortados de la fachada -->
+      <circle cx="32" cy="27" r="3.2" fill="#000"/>
+      <path d="M27 58V45.5A10 10 0 0 1 32 36.8A10 10 0 0 1 37 45.5V58Z" fill="#000"/>
+      <path d="M20.5 58V49A5 5 0 0 1 23 44.7A5 5 0 0 1 25.5 49V58Z" fill="#000"/>
+      <path d="M38.5 58V49A5 5 0 0 1 41 44.7A5 5 0 0 1 43.5 49V58Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="#1d6b4f" mask="url(#huecos)">
+    <!-- torres con agujas -->
+    <path d="M8 58V23L13 7L18 23V58Z"/>
+    <path d="M46 58V23L51 7L56 23V58Z"/>
+    <!-- cuerpo central con frontón -->
+    <path d="M18 58V33L32 17L46 33V58Z"/>
+  </g>
+  <!-- cruces -->
+  <g stroke="#1d6b4f" stroke-width="1.6" stroke-linecap="round">
+    <path d="M13 8V2M11 4H15M51 8V2M49 4H53M32 18V11M30 13.2H34"/>
+  </g>
+</svg>

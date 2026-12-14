@@ -11,6 +11,11 @@ a { color: var(--acento); }
 
 .cabecera { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-end;
   padding: 2rem clamp(1rem, 4vw, 3rem) 1.5rem; border-bottom: 1px solid var(--linea); background: var(--tarjeta); }
+/* Logo y nombre del portal, arriba del banner */
+.marca { display: flex; align-items: center; gap: .55rem; margin: 0 0 .9rem; font-size: 1.6rem; font-weight: 700;
+  letter-spacing: -.01em; color: var(--texto); }
+.marca img { display: block; width: 44px; height: 44px; }
+.marca strong { color: var(--acento); font-weight: inherit; }
 .sobretitulo { margin: 0; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: var(--acento); font-weight: 600; }
 h1 { margin: .3rem 0 .5rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .intro { margin: 0; max-width: 60ch; color: var(--suave); line-height: 1.5; }
