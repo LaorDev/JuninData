@@ -1,0 +1,106 @@
+{
+  "profile": "data-package",
+  "name": "cauces-copernicus-dem",
+  "title": "Cauces de Junín calculados desde el relieve (Copernicus DEM, 30 m)",
+  "description": "Red estimada de ríos y quebradas del municipio Junín, estado Táchira, calculada a partir del modelo digital de elevación Copernicus DEM GLO-30 con un análisis hidrológico D8: toda celda que drena más de 0,5 km² se toma como cauce. Incluye el orden de Strahler y el área drenada de cada tramo. Son 298 km de cauces dentro del municipio. Es una estimación a partir del relieve, no el cauce medido en campo: en zonas planas y urbanas puede desviarse decenas de metros. No proviene de OpenStreetMap ni de Google Maps.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "hidrografia",
+  "estado": "publicado",
+  "keywords": [
+    "hidrografía",
+    "cauces",
+    "quebradas",
+    "río Carapo",
+    "modelo digital de elevación",
+    "Junín",
+    "Rubio",
+    "Táchira"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Atribución 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Copernicus DEM GLO-30",
+      "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+    },
+    {
+      "title": "Mosaico descargado (N07 W073)",
+      "path": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_W073_00_DEM/Copernicus_DSM_COG_10_N07_00_W073_00_DEM.tif"
+    },
+    {
+      "title": "Licencia de Copernicus DEM GLO-30",
+      "path": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf"
+    },
+    {
+      "title": "Límite municipal: IGVSB (2021), vía Geoportal Provita",
+      "path": "https://geoportal.provita.org.ve/"
+    }
+  ],
+  "atribucion": "Cauces: JuninData (2026), CC BY 4.0, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2011",
+    "fin": "2015"
+  },
+  "resources": [
+    {
+      "name": "cauces-geojson",
+      "path": "junin_cauces_copernicus_dem.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "orden_strahler",
+            "type": "integer",
+            "description": "Orden de Strahler: 1 = quebrada de cabecera; sube en uno cuando se juntan dos cauces del mismo orden. En Junín llega a 4"
+          },
+          {
+            "name": "area_drenada_km2",
+            "type": "number",
+            "description": "Área que drena hacia la mitad del tramo, en km² (incluye la que está fuera del municipio)"
+          },
+          {
+            "name": "longitud_m",
+            "type": "number",
+            "description": "Longitud del tramo en metros, calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cauces-gpkg",
+      "path": "junin_cauces_copernicus_dem.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "cauces_copernicus_dem"
+    }
+  ]
+}

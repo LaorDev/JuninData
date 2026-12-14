@@ -1,0 +1,101 @@
+{
+  "profile": "data-package",
+  "name": "cobertura-worldcover-2021",
+  "title": "Cobertura del suelo de Junín 2021 (ESA WorldCover, 10 m)",
+  "description": "Polígonos de cobertura del suelo del municipio Junín, estado Táchira, tomados del mapa global ESA WorldCover 2021 (versión 200, píxeles de 10 m), que la Agencia Espacial Europea generó con aprendizaje automático sobre imágenes Sentinel-1 y Sentinel-2. Se eliminaron las manchas de menos de 0,5 ha y se recortó al límite municipal del IGVSB. Resultado: 65 % bosque, 32 % herbazal o pastos y 3 % área construida. No proviene de OpenStreetMap ni de Google Maps.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "ambiente",
+  "estado": "publicado",
+  "keywords": [
+    "cobertura del suelo",
+    "uso del suelo",
+    "bosque",
+    "Sentinel-2",
+    "aprendizaje automático",
+    "Junín",
+    "Táchira"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Atribución 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ESA WorldCover 10 m 2021 v200",
+      "path": "https://esa-worldcover.org/en"
+    },
+    {
+      "title": "Mosaico descargado (N06W075)",
+      "path": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06W075_Map.tif"
+    },
+    {
+      "title": "Límite municipal: IGVSB (2021), vía Geoportal Provita",
+      "path": "https://geoportal.provita.org.ve/"
+    }
+  ],
+  "atribucion": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2021",
+    "fin": "2021"
+  },
+  "resources": [
+    {
+      "name": "cobertura-geojson",
+      "path": "junin_cobertura_worldcover_2021.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "codigo",
+            "type": "integer",
+            "description": "Código de clase de WorldCover (10 bosque, 20 arbustal, 30 herbazal, 40 cultivos, 50 construido, 60 suelo desnudo, 80 agua...)"
+          },
+          {
+            "name": "clase",
+            "type": "string",
+            "description": "Nombre de la clase en español"
+          },
+          {
+            "name": "area_ha",
+            "type": "number",
+            "description": "Área del polígono en hectáreas, calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cobertura-gpkg",
+      "path": "junin_cobertura_worldcover_2021.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "cobertura_worldcover_2021"
+    }
+  ]
+}

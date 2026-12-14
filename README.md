@@ -13,6 +13,9 @@ análisis espaciales.
 | Límites | [Límite del municipio](datos/limites/municipio-provita/) | IGVSB, vía Geoportal Provita | CC BY 4.0 |
 | Límites | [Municipio y parroquias](datos/limites/parroquias-osm/) | OpenStreetMap | ODbL 1.0 |
 | Población | [Centros poblados, Censo 2011](datos/poblacion/centros-poblados-2011-provita/) | IGVSB/INE, vía Geoportal Provita | CC BY 4.0 |
+| Edificaciones | [Edificaciones detectadas con ML](datos/edificaciones/edificaciones-google-open-buildings/) | Google Open Buildings v3 | CC BY 4.0 |
+| Ambiente | [Cobertura del suelo 2021](datos/ambiente/cobertura-worldcover-2021/) | ESA WorldCover 10 m | CC BY 4.0 |
+| Hidrografía | [Cauces calculados desde el relieve](datos/hidrografia/cauces-copernicus-dem/) | Copernicus DEM GLO-30 | CC BY 4.0 + aviso Copernicus |
 
 Cada carpeta trae un `LEEME.md` que explica el conjunto, cómo se obtuvo, cómo citarlo y sus limitaciones.
 
@@ -46,6 +49,9 @@ scripts/
   generar_catalogo.py         arma el sitio web y el catálogo DCAT
   exportar_shapefile.py       crea los Shapefile para los Releases
   descargar_parroquias_osm.py descarga las parroquias desde OpenStreetMap
+  descargar_edificaciones_google.py  edificaciones de Google Open Buildings (ML)
+  descargar_cobertura_worldcover.py  cobertura del suelo de ESA WorldCover
+  generar_cauces_copernicus_dem.py   cauces calculados desde el Copernicus DEM
 sitio/                        página del catálogo (HTML, CSS y JavaScript)
 plantillas/conjunto/          plantilla para agregar un conjunto nuevo
 .github/workflows/            automatizaciones

@@ -1,0 +1,101 @@
+{
+  "profile": "data-package",
+  "name": "edificaciones-google-open-buildings",
+  "title": "Edificaciones de Junín detectadas con ML (Google Open Buildings v3)",
+  "description": "52.569 huellas (polígonos) de edificaciones del municipio Junín, estado Táchira, detectadas por Google Research con un modelo de aprendizaje automático sobre imágenes de satélite de alta resolución (versión 3, inferencia de mayo de 2023). Solo se incluyen las detecciones con confianza de 0,65 o más y cuyo centro cae dentro del límite municipal del IGVSB. No proviene de OpenStreetMap ni de Google Maps. Hay errores: techos unidos, edificios que faltan bajo árboles o nubes y algunas detecciones falsas; usa la columna 'confianza' para filtrar.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "edificaciones",
+  "estado": "publicado",
+  "keywords": [
+    "edificaciones",
+    "huellas de edificios",
+    "aprendizaje automático",
+    "imágenes de satélite",
+    "Junín",
+    "Rubio",
+    "Táchira"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Atribución 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Open Buildings v3",
+      "path": "https://sites.research.google/open-buildings/"
+    },
+    {
+      "title": "Archivo descargado (celda S2 8e67)",
+      "path": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_6_gzip_no_header/8e67_buildings.csv.gz"
+    },
+    {
+      "title": "Límite municipal: IGVSB (2021), vía Geoportal Provita",
+      "path": "https://geoportal.provita.org.ve/"
+    }
+  ],
+  "atribucion": "Edificaciones: Google Open Buildings v3 (Sirko et al., 2021), CC BY 4.0. https://sites.research.google/open-buildings/",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2023",
+    "fin": "2023"
+  },
+  "resources": [
+    {
+      "name": "edificaciones-geojson",
+      "path": "junin_edificaciones_google.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "plus_code",
+            "type": "string",
+            "description": "Código Plus (Open Location Code) del centro del edificio; sirve como identificador"
+          },
+          {
+            "name": "confianza",
+            "type": "number",
+            "description": "Confianza del modelo, de 0,65 a 1. Con 0,75 o más hay menos detecciones falsas"
+          },
+          {
+            "name": "area_m2",
+            "type": "number",
+            "description": "Área del techo en m², calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "edificaciones-gpkg",
+      "path": "junin_edificaciones_google.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "edificaciones_google"
+    }
+  ]
+}
