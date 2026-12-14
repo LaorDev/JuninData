@@ -74,8 +74,8 @@ def es_url(ruta):
 
 
 # Límite municipal que usan los scripts para recortar las capas: el de
-# OpenStreetMap (relación 3324562), que es más exacto que el de Provita.
-LIMITE_OSM = DATOS / "limites" / "parroquias-osm" / "junin_parroquias_osm.geojson"
+# OpenStreetMap (relación 3324562), conjunto limites/municipio-osm.
+LIMITE_OSM = DATOS / "limites" / "municipio-osm" / "junin_municipio_osm.geojson"
 ATRIBUCION_OSM = "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright"
 
 

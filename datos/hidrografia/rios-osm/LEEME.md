@@ -1,7 +1,30 @@
 # Ríos y quebradas de Junín (OpenStreetMap)
 
-Ríos, quebradas, canales y desagües del municipio Junín (Táchira, Venezuela) tal como los mapeó la comunidad
-de OpenStreetMap, con su nombre cuando lo tienen.
+## ¿Qué es?
+
+Los ríos y quebradas del municipio Junín (Táchira, Venezuela) con sus nombres, dibujados por la comunidad de
+[OpenStreetMap](https://www.openstreetmap.org/): el Carapo, el Quinimarí, La Lejía y otros. Incluye también
+canales y desagües. Se toma una franja de 200 m alrededor del municipio para no dejar fuera los ríos que
+marcan su límite, como el Quinimarí.
+
+## ¿Para qué sirve?
+
+Es la **referencia principal de hidrografía** de este portal: muestra los ríos tal como existen, con su
+nombre. Sirve para ubicar los cauces, medir su longitud o ver qué viviendas quedan cerca de ellos.
+
+Algunas quebradas pequeñas todavía no están dibujadas. La capa `hidrografia/cauces-copernicus-dem-osm`
+sugiere dónde podrían estar, pero es solo una estimación calculada desde el relieve.
+
+## Cómo se ve
+
+Líneas azules: los ríos más gruesos y oscuros, las quebradas más delgadas, los canales y desagües en azul claro.
+
+## Cifras (descarga del 2026-12-14)
+
+90 tramos y 177 km en total. Los ríos más largos son el Quinimarí (33,5 km), La Lejía (20,8 km) y el
+Carapo (18,9 km).
+
+## Ficha
 
 | | |
 |---|---|
@@ -20,7 +43,7 @@ pip install -r requirements.txt
 python scripts/descargar_rios_osm.py
 ```
 
-1. Lee el límite municipal de OpenStreetMap (conjunto `limites/parroquias-osm`, relación
+1. Lee el límite municipal de OpenStreetMap (conjunto `limites/municipio-osm`, relación
    [3324562](https://www.openstreetmap.org/relation/3324562)).
 2. Parte la caja de Junín en cuadros de 0,05° y pide cada uno a la API de OpenStreetMap
    (`/api/0.6/map`). Si un cuadro tiene demasiados objetos, lo parte en cuatro.

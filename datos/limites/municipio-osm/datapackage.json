@@ -1,0 +1,127 @@
+{
+  "profile": "data-package",
+  "name": "municipio-osm",
+  "title": "Límite del municipio Junín (OpenStreetMap)",
+  "description": "Contorno del municipio Junín (estado Táchira) tal como está dibujado en OpenStreetMap, el mapa libre que construye la comunidad. Abarca unos 308 km² y comprende las parroquias Rubio, La Petrólea, Quinimarí y Bramón. Es el límite que usa este portal para recortar todas las demás capas. Sirve como referencia de consulta; no sustituye al límite legal oficial.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "tema": "limites",
+  "estado": "publicado",
+  "keywords": [
+    "límites",
+    "municipio",
+    "OpenStreetMap",
+    "Junín",
+    "Táchira",
+    "Rubio"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap: relación del municipio Junín (3324562)",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    },
+    {
+      "title": "Derechos de autor y licencia de OpenStreetMap",
+      "path": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "resources": [
+    {
+      "name": "municipio-geojson",
+      "path": "junin_municipio_osm.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "nombre",
+            "type": "string",
+            "description": "Nombre del municipio"
+          },
+          {
+            "name": "nivel",
+            "type": "string",
+            "description": "Siempre 'municipio'"
+          },
+          {
+            "name": "admin_level",
+            "type": "integer",
+            "description": "Nivel administrativo en OSM (6 = municipio, 7 = parroquia)"
+          },
+          {
+            "name": "ubigeo",
+            "type": "string",
+            "description": "Código UBIGEO del INE"
+          },
+          {
+            "name": "area_km2_aprox",
+            "type": "number",
+            "description": "Área aproximada en km² (cálculo simple; para medir usa EPSG:2201)"
+          },
+          {
+            "name": "osm_id",
+            "type": "integer",
+            "description": "Id de la relación en OpenStreetMap"
+          },
+          {
+            "name": "osm_version",
+            "type": "integer",
+            "description": "Versión de la relación al descargarla"
+          },
+          {
+            "name": "osm_fecha",
+            "type": "string",
+            "description": "Fecha de la última edición en OSM"
+          },
+          {
+            "name": "fuente_nombre",
+            "type": "string",
+            "description": "Fuente del nombre declarada en OSM"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          },
+          {
+            "name": "fecha_descarga",
+            "type": "date",
+            "description": "Día en que se descargó de OpenStreetMap"
+          }
+        ]
+      }
+    },
+    {
+      "name": "municipio-gpkg",
+      "path": "junin_municipio_osm.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "municipio"
+    }
+  ],
+  "estilo": {
+    "tipo": "simple",
+    "color": "#3a3a3a",
+    "ancho": 0.8,
+    "relleno": 0
+  }
+}

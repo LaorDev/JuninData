@@ -5,10 +5,11 @@ parroquias desde la API de OpenStreetMap y los guarda en GeoJSON (EPSG:4326).
 Uso (desde la raíz del repositorio):
     python scripts/descargar_parroquias_osm.py
 
-Escribe datos/limites/parroquias-osm/junin_parroquias_osm.geojson. Si están
-instaladas las librerías de requirements.txt, también escribe el .gpkg y marca
-el conjunto como 'publicado' en su datapackage.json. Sin ellas solo necesita
-Python 3.8+.
+Escribe datos/limites/parroquias-osm/junin_parroquias_osm.geojson (municipio y
+parroquias) y datos/limites/municipio-osm/junin_municipio_osm.geojson (solo el
+límite del municipio, el que usan los demás scripts para recortar). Si están
+instaladas las librerías de requirements.txt, también escribe los .gpkg y marca
+los conjuntos como 'publicado'. Sin ellas solo necesita Python 3.8+.
 Licencia de los datos: ODbL 1.0, © colaboradores de OpenStreetMap.
 Cítalos así: © colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright
 
@@ -31,6 +32,8 @@ API = "https://api.openstreetmap.org/api/0.6/relation/{}/full.json"
 RELACIONES = [3324562, 3406490, 3450155, 3450156, 3450154]
 CARPETA = Path(__file__).resolve().parent.parent / "datos" / "limites" / "parroquias-osm"
 SALIDA = CARPETA / "junin_parroquias_osm.geojson"
+CARPETA_MUNICIPIO = CARPETA.parent / "municipio-osm"
+SALIDA_MUNICIPIO = CARPETA_MUNICIPIO / "junin_municipio_osm.geojson"
 FECHA = datetime.date.today().isoformat()
 AGENTE = "JuninData/0.1 (portal de datos abiertos del municipio Junin)"
 
@@ -123,7 +126,19 @@ def main():
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump({"type": "FeatureCollection", "features": features}, f, ensure_ascii=False)
     print(f"Guardado: {SALIDA}")
+    guardar_municipio()
     guardar_gpkg()
+
+
+def guardar_municipio():
+    """Copia solo el polígono del municipio a su propio conjunto (limites/municipio-osm)."""
+    with open(SALIDA, encoding="utf-8") as f:
+        todo = json.load(f)
+    municipio = [ft for ft in todo["features"] if ft["properties"]["nivel"] == "municipio"]
+    os.makedirs(CARPETA_MUNICIPIO, exist_ok=True)
+    with open(SALIDA_MUNICIPIO, "w", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "features": municipio}, f, ensure_ascii=False)
+    print(f"Guardado: {SALIDA_MUNICIPIO}")
 
 
 def guardar_gpkg():
@@ -133,17 +148,22 @@ def guardar_gpkg():
     except ImportError:
         print("geopandas no está instalado: no se escribió el .gpkg (pip install -r requirements.txt).")
         return
-    gpkg = SALIDA.with_suffix(".gpkg")
-    capa = geopandas.read_file(SALIDA).set_crs("EPSG:4326", allow_override=True)
-    capa.to_file(gpkg, layer="parroquias", driver="GPKG")
-    print(f"Guardado: {gpkg}")
-    paquete = CARPETA / "datapackage.json"
-    meta = json.loads(paquete.read_text(encoding="utf-8"))
-    if meta.get("estado") != "publicado":
-        meta["estado"] = "publicado"
-        meta["version"] = "1.0.0"
-        paquete.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print("datapackage.json marcado como 'publicado'.")
+    from aplicar_estilos import aplicar
+
+    for salida, carpeta, capa_gpkg in [(SALIDA, CARPETA, "parroquias"),
+                                       (SALIDA_MUNICIPIO, CARPETA_MUNICIPIO, "municipio")]:
+        gpkg = salida.with_suffix(".gpkg")
+        capa = geopandas.read_file(salida).set_crs("EPSG:4326", allow_override=True)
+        capa.to_file(gpkg, layer=capa_gpkg, driver="GPKG")
+        print(f"Guardado: {gpkg}")
+        paquete = carpeta / "datapackage.json"
+        meta = json.loads(paquete.read_text(encoding="utf-8"))
+        if meta.get("estado") != "publicado":
+            meta["estado"] = "publicado"
+            meta["version"] = "1.0.0"
+            paquete.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"{paquete} marcado como 'publicado'.")
+        aplicar(carpeta)
 
 
 if __name__ == "__main__":

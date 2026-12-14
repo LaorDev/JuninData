@@ -1,8 +1,8 @@
 {
   "profile": "data-package",
   "name": "cauces-copernicus-dem-osm",
-  "title": "Cauces de Junín calculados desde el relieve y ajustados con Sentinel-2",
-  "description": "Red estimada de ríos y quebradas del municipio Junín, estado Táchira, con un margen de 200 m alrededor del límite municipal de OpenStreetMap para incluir los ríos limítrofes, como el Quinimarí. Se calcula con un análisis hidrológico D8 sobre el Copernicus DEM GLO-30 pasado a 10 m. En las zonas urbanas el relieve se ajusta con una imagen Sentinel-2 sin nubes (2025-2026) y la capa de edificaciones, para que los ríos sigan su cauce actual; se eliminaron las quebradas pequeñas que cruzaban manzanas sin rastro en la imagen. Son 307 km dentro del municipio y 23 km de ríos principales en el margen. Es una estimación, no el cauce medido en campo. Se publica con ODbL porque se recorta con el límite de OpenStreetMap.",
+  "title": "Quebradas estimadas a partir del relieve (aproximación)",
+  "description": "Red aproximada de ríos y quebradas del municipio Junín calculada por computadora a partir del relieve: indica por dónde debería correr el agua según la forma de las montañas y los valles. Es solo una estimación y puede no representar la hidrografía real del municipio: puede marcar quebradas que no existen, desviarse decenas de metros del cauce verdadero o no coincidir con los ríos dentro de la ciudad. Para conocer los ríos tal como existen, consulta la capa «Ríos y quebradas de Junín (OpenStreetMap)». Esta capa es útil para ubicar quebradas pequeñas que aún no están dibujadas y para estudios de drenaje.",
   "version": "1.2.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",
@@ -127,5 +127,36 @@
       "mediatype": "application/geopackage+sqlite3",
       "capa": "cauces_copernicus_dem"
     }
-  ]
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "orden_strahler",
+    "guiones": true,
+    "categorias": [
+      {
+        "valor": 1,
+        "etiqueta": "Orden 1 (quebradas de cabecera)",
+        "color": "#6baed6",
+        "ancho": 0.25
+      },
+      {
+        "valor": 2,
+        "etiqueta": "Orden 2",
+        "color": "#6baed6",
+        "ancho": 0.35
+      },
+      {
+        "valor": 3,
+        "etiqueta": "Orden 3",
+        "color": "#4292c6",
+        "ancho": 0.5
+      },
+      {
+        "valor": 4,
+        "etiqueta": "Orden 4 (ríos principales)",
+        "color": "#4292c6",
+        "ancho": 0.7
+      }
+    ]
+  }
 }

@@ -1,13 +1,27 @@
-# Municipio Junín y sus parroquias (OpenStreetMap)
+# Parroquias del municipio Junín (OpenStreetMap)
 
-Polígonos del municipio Junín y de sus cuatro parroquias.
+## ¿Qué es?
 
-| Parroquia | UBIGEO | Relación OSM |
+Las cuatro parroquias del municipio Junín (Táchira, Venezuela) y el contorno del municipio, dibujados en
+OpenStreetMap a partir de información del Instituto Nacional de Estadística (INE) y del Instituto Geográfico
+de Venezuela Simón Bolívar (IGVSB). Ningún organismo publica las parroquias como capa abierta, así que esta
+es hoy la mejor fuente disponible.
+
+| Parroquia | Código INE | Relación OSM |
 |---|---|---|
 | Rubio | 201401 | [3406490](https://www.openstreetmap.org/relation/3406490) |
 | La Petrólea | 201402 | [3450155](https://www.openstreetmap.org/relation/3450155) |
 | Quinimarí | 201403 | [3450156](https://www.openstreetmap.org/relation/3450156) |
 | Bramón | 201404 | [3450154](https://www.openstreetmap.org/relation/3450154) |
+
+## ¿Para qué sirve?
+
+Para saber en qué parroquia queda un lugar, y para sumar o comparar otros datos (edificaciones, población,
+bosque) por parroquia. Si solo necesitas el contorno del municipio, usa el conjunto `limites/municipio-osm`.
+
+Es una referencia de consulta: **no sustituye a los límites legales oficiales**.
+
+## Ficha
 
 | | |
 |---|---|

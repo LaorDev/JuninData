@@ -8,7 +8,7 @@ Uso (desde la raíz del repositorio):
     python scripts/descargar_cobertura_worldcover.py
 
 Qué hace, paso a paso:
-    1. Lee el límite municipal de OpenStreetMap (datos/limites/parroquias-osm),
+    1. Lee el límite municipal de OpenStreetMap (datos/limites/municipio-osm),
        más exacto que el de Provita.
     2. Lee del archivo de ESA, sin descargarlo entero, solo la ventana que
        cubre Junín (el archivo es un GeoTIFF optimizado para la nube, COG).
@@ -37,6 +37,7 @@ from rasterio.features import shapes, sieve
 from rasterio.windows import from_bounds
 from shapely.geometry import shape
 
+from aplicar_estilos import aplicar
 from comun import limite_municipal
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -117,3 +118,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    aplicar(CARPETA)  # guarda en el GeoPackage el estilo para QGIS

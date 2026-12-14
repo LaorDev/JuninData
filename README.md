@@ -10,13 +10,14 @@ análisis espaciales.
 
 | Tema | Conjunto | Fuente | Licencia |
 |---|---|---|---|
-| Límites | [Límite del municipio](datos/limites/municipio-provita/) | IGVSB, vía Geoportal Provita | CC BY 4.0 |
-| Límites | [Municipio y parroquias](datos/limites/parroquias-osm/) | OpenStreetMap | ODbL 1.0 |
+| Límites | [Límite del municipio](datos/limites/municipio-osm/) | OpenStreetMap | ODbL 1.0 |
+| Límites | [Parroquias](datos/limites/parroquias-osm/) | OpenStreetMap | ODbL 1.0 |
 | Población | [Centros poblados, Censo 2011](datos/poblacion/centros-poblados-2011-provita/) | IGVSB/INE, vía Geoportal Provita | CC BY 4.0 |
-| Edificaciones | [Edificaciones detectadas con ML y verificadas con satélite](datos/edificaciones/edificaciones-google-osm/) | Google Open Buildings v3, Sentinel-2; recorte con límite OSM | ODbL 1.0 |
+| Edificaciones | [Edificaciones detectadas en imágenes de satélite](datos/edificaciones/edificaciones-google-osm/) | Google Open Buildings v3, Sentinel-2; recorte con límite OSM | ODbL 1.0 |
 | Ambiente | [Cobertura del suelo 2021](datos/ambiente/cobertura-worldcover-2021-osm/) | ESA WorldCover 10 m; recorte con límite OSM | ODbL 1.0 |
 | Hidrografía | [Ríos y quebradas](datos/hidrografia/rios-osm/) | OpenStreetMap | ODbL 1.0 |
-| Hidrografía | [Cauces calculados desde el relieve](datos/hidrografia/cauces-copernicus-dem-osm/) | Copernicus DEM GLO-30, Sentinel-2; recorte con límite OSM | ODbL 1.0 + aviso Copernicus |
+| Vialidad | [Vías](datos/vialidad/vias-osm/) | OpenStreetMap | ODbL 1.0 |
+| Hidrografía | [Quebradas estimadas a partir del relieve (aproximación)](datos/hidrografia/cauces-copernicus-dem-osm/) | Copernicus DEM GLO-30, Sentinel-2; recorte con límite OSM | ODbL 1.0 + aviso Copernicus |
 
 Cada carpeta trae un `LEEME.md` que explica el conjunto, cómo se obtuvo, cómo citarlo y sus limitaciones.
 

@@ -1,8 +1,26 @@
-# Edificaciones de Junín detectadas con ML y verificadas con satélite (Google Open Buildings)
+# Edificaciones de Junín detectadas en imágenes de satélite
 
-43.418 polígonos de edificaciones del municipio Junín (Táchira, Venezuela). Un modelo de aprendizaje
-automático (ML) de Google los dibujó sobre imágenes de satélite y aquí se revisaron contra otras dos fuentes
-satelitales para quitar errores. Las geometrías no vienen de OpenStreetMap ni de Google Maps; solo el límite usado para recortarlas es de OpenStreetMap.
+## ¿Qué es?
+
+Unas 43.400 edificaciones del municipio Junín (Táchira, Venezuela), entre viviendas, edificios, galpones y
+otras construcciones, representadas por el contorno de su techo. Las detectó de forma automática un modelo de
+inteligencia artificial de Google ([Open Buildings](https://sites.research.google/open-buildings/)) sobre
+imágenes de satélite. En este proyecto se revisaron con otras imágenes satelitales para:
+
+- eliminar detecciones que los satélites no confirman (por ejemplo, manchas en medio del bosque);
+- quitar objetos muy pequeños, como kioscos, bancas o estatuas;
+- unir edificios grandes que aparecían partidos en varias piezas (la iglesia de Rubio salía en 7).
+
+## ¿Para qué sirve?
+
+Para contar construcciones por sector, ver hacia dónde crece la ciudad o identificar cuántas edificaciones
+están cerca de ríos y quebradas. Es una aproximación: **no es un catastro**. Algunas edificaciones pueden
+faltar (sobre todo bajo árboles) o aparecer unidas con la vecina.
+
+Las geometrías no vienen de OpenStreetMap ni de Google Maps. Solo el límite usado para recortarlas es de
+OpenStreetMap, y por eso la capa se publica con la licencia ODbL.
+
+## Ficha
 
 | | |
 |---|---|
@@ -36,7 +54,7 @@ python scripts/descargar_edificaciones_google.py
 ```
 
 1. **Descarga** el archivo de Open Buildings v3 de la celda S2 `8e67` (unos 125 MB comprimidos) y conserva
-   los edificios cuyo centro cae dentro del límite municipal de OpenStreetMap (conjunto `limites/parroquias-osm`).
+   los edificios cuyo centro cae dentro del límite municipal de OpenStreetMap (conjunto `limites/municipio-osm`).
 2. **Cruza cada edificio con dos fuentes satelitales independientes:**
    - Open Buildings 2.5D Temporal 2023, otro modelo de Google que, a partir de imágenes Sentinel-2 de 2023,
      estima la probabilidad de que haya un edificio (`presencia_2023`) y su altura (`altura_m`).

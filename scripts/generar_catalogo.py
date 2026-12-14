@@ -79,6 +79,7 @@ def describir(carpeta, paq):
         "leeme": f"{URL_REPO}/blob/main/{ruta}/LEEME.md",
         "metadatos": f"{URL_REPO}/blob/main/{ruta}/datapackage.json",
         "descargas": descargas,
+        "estilo": paq.get("estilo"),  # colores del mapa (ver scripts/aplicar_estilos.py)
     }
 
 

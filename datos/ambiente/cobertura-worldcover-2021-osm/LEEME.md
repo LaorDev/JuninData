@@ -1,8 +1,32 @@
-# Cobertura del suelo de Junín 2021 (ESA WorldCover, 10 m)
+# Cobertura del suelo de Junín en 2021 (bosques, pastos y zonas construidas)
 
-Mapa de cobertura del suelo del municipio Junín (Táchira, Venezuela) en polígonos. Viene del mapa global
-ESA WorldCover 2021, que la Agencia Espacial Europea hizo con aprendizaje automático (ML) sobre imágenes
-de los satélites Sentinel-1 y Sentinel-2.
+## ¿Qué es?
+
+Un mapa de lo que cubre el suelo del municipio Junín (Táchira, Venezuela) en 2021: bosques, pastos, zonas
+construidas, cultivos y otras clases. Proviene del mapa mundial ESA WorldCover de la Agencia Espacial Europea,
+elaborado con inteligencia artificial a partir de imágenes de los satélites Sentinel-1 y Sentinel-2, con un
+detalle de 10 metros.
+
+## ¿Para qué sirve?
+
+Para ver de un vistazo cómo se ocupa el territorio: dónde queda bosque, dónde hay potreros y cuánto ocupa la
+ciudad. En Junín, el 65 % del territorio es bosque, el 31 % pastos y el 3 % zona construida.
+
+## Cómo se ve
+
+Cada clase tiene su propio color, tanto en el portal como en QGIS (el GeoPackage trae el estilo):
+
+| Clase | Color |
+|---|---|
+| Bosque (cobertura arbórea) | verde oscuro |
+| Herbazal / pastos | verde claro |
+| Área construida | rojo |
+| Arbustal | marrón |
+| Cultivos | amarillo |
+| Suelo desnudo o poca vegetación | gris |
+| Agua y humedales (no aparecen en Junín) | azul |
+
+## Ficha
 
 | | |
 |---|---|
@@ -35,7 +59,7 @@ python scripts/descargar_cobertura_worldcover.py
 
 El script lee solo la ventana de Junín del mosaico `N06W075` (no descarga el archivo entero), une las
 manchas de menos de 0,5 ha (50 píxeles) a la clase vecina, convierte el raster en polígonos, los recorta al
-límite municipal de OpenStreetMap (conjunto `limites/parroquias-osm`) y calcula las áreas en EPSG:2201.
+límite municipal de OpenStreetMap (conjunto `limites/municipio-osm`) y calcula las áreas en EPSG:2201.
 
 ## Limitaciones
 

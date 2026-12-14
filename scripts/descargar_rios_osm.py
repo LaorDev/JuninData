@@ -10,7 +10,7 @@ Licencia de los datos: ODbL 1.0, © colaboradores de OpenStreetMap.
 Cítalos así: © colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright
 
 Cómo funciona:
-    1. Lee el límite municipal de OSM (datos/limites/parroquias-osm).
+    1. Lee el límite municipal de OSM (datos/limites/municipio-osm).
     2. Parte la caja de Junín en cuadros pequeños y pide a la API de OSM
        (https://api.openstreetmap.org/api/0.6/map) todo lo que hay en cada uno.
        La API no deja pedir cajas grandes; si un cuadro tiene demasiados
@@ -33,6 +33,7 @@ from pathlib import Path
 import geopandas as gpd
 from shapely.geometry import LineString
 
+from aplicar_estilos import aplicar
 from comun import limite_municipal
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -137,3 +138,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    aplicar(CARPETA)  # guarda en el GeoPackage el estilo para QGIS

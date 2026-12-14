@@ -8,7 +8,7 @@ Uso (desde la raíz del repositorio):
     python scripts/descargar_edificaciones_google.py
 
 Qué hace, paso a paso:
-    1. Lee el límite municipal de OpenStreetMap (datos/limites/parroquias-osm),
+    1. Lee el límite municipal de OpenStreetMap (datos/limites/municipio-osm),
        más exacto que el de Provita.
     2. Descarga, sin guardarlo en disco, el archivo de Open Buildings v3 de la
        celda S2 que cubre Junín (unos 125 MB comprimidos) y se queda con los
@@ -60,6 +60,7 @@ import shapely
 from shapely import wkt
 from shapely.geometry import MultiPolygon
 
+from aplicar_estilos import aplicar
 from comun import limite_municipal
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -303,3 +304,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    aplicar(CARPETA)  # guarda en el GeoPackage el estilo para QGIS

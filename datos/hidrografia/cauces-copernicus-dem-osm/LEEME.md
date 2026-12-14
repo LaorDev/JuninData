@@ -1,8 +1,30 @@
-# Cauces de Junín calculados desde el relieve y ajustados con Sentinel-2
+# Quebradas estimadas a partir del relieve (aproximación)
 
-Red estimada de ríos y quebradas del municipio Junín (Táchira, Venezuela). Sale del relieve (Copernicus DEM)
-y, en la ciudad, se ajusta con lo que se ve desde el satélite para que los ríos sigan su cauce actual.
-Sirve como base para estudiar el riesgo de inundación, por ejemplo cruzándola con las edificaciones.
+> **Importante:** esta capa es una **estimación calculada por computadora** a partir del relieve. Puede no
+> representar la hidrografía real del municipio: puede marcar quebradas que no existen, desviarse decenas de
+> metros del cauce verdadero o no coincidir con los ríos dentro de la ciudad. Para conocer los ríos tal como
+> existen, usa la capa **Ríos y quebradas de Junín (OpenStreetMap)** (`hidrografia/rios-osm`).
+
+## ¿Qué es?
+
+Una red aproximada de ríos y quebradas del municipio Junín (Táchira, Venezuela). Se calcula con el modelo de
+elevación del terreno: el programa sigue la pendiente de las montañas y los valles e indica por dónde
+*debería* correr el agua. En la ciudad, el resultado se corrigió con imágenes de satélite para acercarlo al
+cauce actual, y se quitaron quebradas que atravesaban manzanas sin dejar rastro.
+
+## ¿Para qué sirve?
+
+- Para ubicar quebradas pequeñas que todavía no están dibujadas en OpenStreetMap y que conviene verificar en
+  campo.
+- Para estudios de drenaje: cuánta área drena cada cauce y qué tan importante es (orden de Strahler).
+
+No la uses para decidir sobre una vivienda o un terreno concreto sin verificar en el sitio.
+
+## Cómo se ve
+
+Líneas azules discontinuas (para distinguirlas de los ríos de OpenStreetMap), más gruesas a mayor orden.
+
+## Ficha
 
 | | |
 |---|---|
@@ -53,7 +75,7 @@ python scripts/generar_cauces_copernicus_dem.py
    de su recorrido sobre manzanas construidas sin vegetación de ribera: no existen o van entubadas. En esta
    versión se eliminaron 4 tramos (3,6 km), entre ellos uno que atravesaba el centro de Rubio.
 5. **Recorte con margen.** La red se recorta con el límite municipal de OpenStreetMap (conjunto
-   `limites/parroquias-osm`) más un margen de 200 m, para no perder los ríos que marcan el límite. En ese margen solo se conservan los ríos de orden 3 o más, como el
+   `limites/municipio-osm`) más un margen de 200 m, para no perder los ríos que marcan el límite. En ese margen solo se conservan los ríos de orden 3 o más, como el
    Quinimarí. La columna `dentro_del_limite` dice qué tramos están fuera del límite.
 
 Los parámetros están al principio del script para que cualquiera pueda cambiarlos y volver a generar la capa.

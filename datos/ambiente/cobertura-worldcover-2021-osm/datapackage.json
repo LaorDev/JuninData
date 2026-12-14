@@ -1,8 +1,8 @@
 {
   "profile": "data-package",
   "name": "cobertura-worldcover-2021-osm",
-  "title": "Cobertura del suelo de Junín 2021 (ESA WorldCover, 10 m)",
-  "description": "Polígonos de cobertura del suelo del municipio Junín, estado Táchira, tomados del mapa global ESA WorldCover 2021 (versión 200, píxeles de 10 m), que la Agencia Espacial Europea generó con aprendizaje automático sobre imágenes Sentinel-1 y Sentinel-2. Se eliminaron las manchas de menos de 0,5 ha y se recortó al límite municipal de OpenStreetMap. Resultado: 65 % bosque, 31 % herbazal o pastos y 3 % área construida. Se publica con ODbL porque se recorta con el límite de OpenStreetMap; WorldCover es CC BY 4.0 y su atribución se conserva.",
+  "title": "Cobertura del suelo de Junín en 2021 (bosques, pastos y zonas construidas)",
+  "description": "Mapa de lo que cubre el suelo del municipio Junín en 2021: bosques, pastos, zonas construidas, cultivos y otras clases, cada una con un color distinto. Proviene del mapa mundial ESA WorldCover de la Agencia Espacial Europea, elaborado con inteligencia artificial a partir de imágenes de satélite con un detalle de 10 metros. En Junín, el 65 % del territorio es bosque, el 31 % pastos y el 3 % zona construida. Sirve para ver de un vistazo cómo se ocupa el territorio; los cultivos bajo sombra, como el café, suelen aparecer como bosque.",
   "version": "1.1.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",
@@ -97,5 +97,53 @@
       "mediatype": "application/geopackage+sqlite3",
       "capa": "cobertura_worldcover_2021"
     }
-  ]
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "codigo",
+    "relleno": 0.75,
+    "ancho": 0,
+    "categorias": [
+      {
+        "valor": 10,
+        "etiqueta": "Bosque (cobertura arbórea)",
+        "color": "#1b7837"
+      },
+      {
+        "valor": 20,
+        "etiqueta": "Arbustal",
+        "color": "#a6611a"
+      },
+      {
+        "valor": 30,
+        "etiqueta": "Herbazal / pastos",
+        "color": "#d9ef8b"
+      },
+      {
+        "valor": 40,
+        "etiqueta": "Cultivos",
+        "color": "#f1c40f"
+      },
+      {
+        "valor": 50,
+        "etiqueta": "Área construida",
+        "color": "#e31a1c"
+      },
+      {
+        "valor": 60,
+        "etiqueta": "Suelo desnudo o poca vegetación",
+        "color": "#bdbdbd"
+      },
+      {
+        "valor": 80,
+        "etiqueta": "Agua",
+        "color": "#2c7fb8"
+      },
+      {
+        "valor": 90,
+        "etiqueta": "Humedal herbáceo",
+        "color": "#41b6c4"
+      }
+    ]
+  }
 }

@@ -64,6 +64,7 @@ from shapely.geometry import shape
 if not hasattr(np, "in1d"):
     np.in1d = np.isin
 
+from aplicar_estilos import aplicar
 from comun import limite_municipal
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -235,3 +236,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    aplicar(CARPETA)  # guarda en el GeoPackage el estilo para QGIS
