@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "created": "2026-12-14",
   "tema": "vialidad",
-  "estado": "pendiente",
+  "estado": "publicado",
   "keywords": [
     "vialidad",
     "vías",
@@ -196,5 +196,6 @@
         "ancho": 0.4
       }
     ]
-  }
+  },
+  "descargado": "2026-12-14"
 }
