@@ -9,17 +9,23 @@ body { margin: 0; }
 a { color: var(--acento); }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+/* Cabecera: logo grande a la izquierda y curvas de nivel decorativas a la derecha */
 .cabecera { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-end;
-  padding: 2rem clamp(1rem, 4vw, 3rem) 1.5rem; border-bottom: 1px solid var(--linea); background: var(--tarjeta); }
-/* Logo y nombre del portal, arriba del banner */
-.marca { display: flex; align-items: center; gap: .55rem; margin: 0 0 .9rem; font-size: 1.6rem; font-weight: 700;
-  letter-spacing: -.01em; color: var(--texto); }
-.marca img { display: block; width: 44px; height: 44px; }
-.marca strong { color: var(--acento); font-weight: inherit; }
+  padding: 2rem clamp(1rem, 4vw, 3rem) 1.75rem; border-bottom: 1px solid var(--linea);
+  background: linear-gradient(to right, var(--tarjeta) 42%, rgba(255,255,255,0) 68%),
+    var(--tarjeta) url(curvas-nivel.svg) right center / auto 100% no-repeat;
+  border-top: 5px solid var(--acento); }
+.marca { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.1rem; }
+.marca img { display: block; width: 84px; height: 84px; filter: drop-shadow(0 3px 8px rgba(29,107,79,.25)); }
+.marca-nombre { margin: 0 0 .2rem; font-size: 2.3rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; color: var(--texto); }
+.marca-nombre strong { color: var(--acento); font-weight: inherit; }
 .sobretitulo { margin: 0; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: var(--acento); font-weight: 600; }
-h1 { margin: .3rem 0 .5rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+h1 { margin: .3rem 0 .5rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
 .intro { margin: 0; max-width: 60ch; color: var(--suave); line-height: 1.5; }
-.enlaces { display: flex; gap: 1rem; flex-wrap: wrap; white-space: nowrap; }
+.enlaces { display: flex; gap: .6rem; flex-wrap: wrap; white-space: nowrap; }
+.enlaces a { padding: .45rem .9rem; border: 1px solid var(--acento); border-radius: 99px; background: rgba(255,255,255,.9);
+  text-decoration: none; font-weight: 600; font-size: .9rem; }
+.enlaces a:hover { background: var(--acento); color: #fff; }
 
 .principal { display: grid; grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); gap: 1.5rem;
   padding: 1.5rem clamp(1rem, 4vw, 3rem); align-items: start; }
@@ -54,7 +60,9 @@ h1 { margin: .3rem 0 .5rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .pie { padding: 1rem clamp(1rem, 4vw, 3rem) 2rem; color: var(--suave); font-size: .85rem; }
 
 @media (max-width: 860px) {
-  .cabecera { flex-direction: column; align-items: flex-start; }
+  .cabecera { flex-direction: column; align-items: flex-start; background-image: none; }
+  .marca img { width: 64px; height: 64px; }
+  .marca-nombre { font-size: 1.9rem; }
   .principal { grid-template-columns: minmax(0, 1fr); }
   .filtros { flex-wrap: wrap; }
   .filtros select { flex: 1; min-width: 0; }
