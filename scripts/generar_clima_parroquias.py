@@ -10,7 +10,9 @@ Uso (desde la raíz del repositorio):
 
 Fuentes:
     - Lluvia: CHIRPS v2.0 mensual (Climate Hazards Center, UC Santa Barbara),
-      celdas de 0,05° (unos 5,5 km), leída con el servidor ERDDAP de NOAA.
+      celdas de 0,05° (unos 5,5 km). Se lee de los mapas mensuales oficiales
+      del CHC (GeoTIFF optimizados para la nube, COG), solo la ventana de
+      Junín; si el servidor del CHC no responde, se usa el ERDDAP de NOAA.
       CHIRPS combina imágenes de satélite (infrarrojo) con pluviómetros. Es de
       dominio público (CC0).
     - Temperatura: ERA5-Land (Copernicus Climate Change Service / ECMWF),
@@ -59,6 +61,7 @@ NORMAL = (1991, 2020)  # período de referencia de la OMM
 
 # Caja de Junín con un margen de una celda de CHIRPS (oeste, sur, este, norte).
 CAJA = (-72.50, 7.36, -72.23, 7.83)
+URL_CHC = "https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_monthly/cogs/chirps-v2.0.{anio}.{mes:02d}.cog"
 URL_ERDDAP = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/chirps20GlobalMonthlyP05.csv"
 URL_OPEN_METEO = "https://archive-api.open-meteo.com/v1/archive"
 AGENTE = "JuninData/1.0 (datos abiertos del municipio Junin; https://github.com/LaorDev/JuninData)"
@@ -89,12 +92,58 @@ def descargar_chirps():
     if destino.exists():
         print(f"  CHIRPS ya descargado ({destino.name})")
         return destino
-    oeste, sur, este, norte = CAJA
-    consulta = (f"precip[({ANIO_INICIO}-01-01T00:00:00Z):1:(last)]"
-                f"[({sur}):1:({norte})][({oeste}):1:({este})]")
-    print("  Descargando la lluvia mensual de CHIRPS (ERDDAP de NOAA)...", flush=True)
-    descargar(f"{URL_ERDDAP}?{urllib.parse.quote(consulta, safe='[]():,')}", destino)
+    try:
+        descargar_chirps_chc(destino)
+    except Exception as e:  # noqa: BLE001
+        print(f"  El servidor del CHC falló ({e}); pruebo con el ERDDAP de NOAA...", flush=True)
+        oeste, sur, este, norte = CAJA
+        consulta = (f"precip[({ANIO_INICIO}-01-01T00:00:00Z):1:(last)]"
+                    f"[({sur}):1:({norte})][({oeste}):1:({este})]")
+        descargar(f"{URL_ERDDAP}?{urllib.parse.quote(consulta, safe='[]():,')}", destino)
     return destino
+
+
+def descargar_chirps_chc(destino):
+    """
+    Lee mes a mes la ventana de Junín de los mapas mensuales de CHIRPS (COG del
+    CHC) y la guarda en un CSV con las mismas columnas que entrega el ERDDAP.
+    """
+    import numpy as np
+    import rasterio
+    from rasterio.windows import from_bounds
+
+    print("  Leyendo la lluvia mensual de CHIRPS (mapas COG del Climate Hazards Center)...", flush=True)
+    filas = []
+    anio, mes = ANIO_INICIO, 1
+    while True:
+        url = URL_CHC.format(anio=anio, mes=mes)
+        try:
+            with rasterio.open(url) as src:
+                ventana = from_bounds(*CAJA, transform=src.transform).round_offsets().round_lengths()
+                lluvia = src.read(1, window=ventana).astype("float64")
+                t = src.window_transform(ventana)
+                nodata = src.nodata
+        except rasterio.errors.RasterioIOError:
+            if (anio, mes) == (ANIO_INICIO, 1):
+                raise
+            break  # se llegó al último mes publicado
+        for i in range(lluvia.shape[0]):
+            for j in range(lluvia.shape[1]):
+                x, y = t.c + (j + 0.5) * t.a, t.f + (i + 0.5) * t.e
+                valor = lluvia[i, j]
+                if not (CAJA[0] <= x <= CAJA[2] and CAJA[1] <= y <= CAJA[3]):
+                    continue
+                if (nodata is not None and valor == nodata) or valor < 0 or np.isnan(valor):
+                    continue
+                filas.append((f"{anio}-{mes:02d}-01T00:00:00Z", round(y, 4), round(x, 4), round(valor, 4)))
+        if mes == 1:
+            print(f"    {anio}", flush=True)
+        anio, mes = (anio + 1, 1) if mes == 12 else (anio, mes + 1)
+    with open(destino, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["time", "latitude", "longitude", "precip"])
+        w.writerow(["UTC", "degrees_north", "degrees_east", "mm/month"])
+        w.writerows(filas)
 
 
 def puntos_parroquias():
@@ -274,7 +323,7 @@ def procesar():
         datos = json.loads(paquete.read_text(encoding="utf-8"))
         datos["descargado"] = datetime.date.today().isoformat()
         paquete.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    aplicar(CARPETA)  # guarda en el GeoPackage el estilo para QGIS
+        aplicar(CARPETA)  # guarda en el GeoPackage el estilo para QGIS
 
 
 def main():
