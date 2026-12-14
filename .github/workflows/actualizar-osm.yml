@@ -30,7 +30,7 @@ jobs:
           f=datos/limites/parroquias-osm/junin_parroquias_osm.geojson
           if git ls-files --error-unmatch "$f" >/dev/null 2>&1 && git diff --quiet -- "$f"; then
             echo "Sin cambios en OpenStreetMap."
-            git checkout -- datos/limites/parroquias-osm/
+            git checkout -- datos/limites/parroquias-osm/ datos/limites/municipio-osm/
           fi
       - name: Validar
         run: python scripts/validar.py
@@ -43,5 +43,7 @@ jobs:
           body: |
             Descarga automática de los límites del municipio Junín y sus parroquias desde la API de OpenStreetMap.
             Revisa en la vista previa del pull request que las geometrías se vean bien antes de aceptarlo.
-          add-paths: datos/limites/parroquias-osm
+          add-paths: |
+            datos/limites/parroquias-osm
+            datos/limites/municipio-osm
           delete-branch: true

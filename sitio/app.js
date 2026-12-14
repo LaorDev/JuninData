@@ -46,6 +46,32 @@ function pintar() {
   if (estado.activo != null) document.getElementById(estado.catalogo.conjuntos[estado.activo].id)?.classList.add("activo");
 }
 
+// Los estilos vienen del campo "estilo" de cada datapackage.json (anchos en milímetros).
+const MM_A_PX = 3.78;
+
+function categoria(estilo, props) {
+  if (estilo.tipo !== "categorias") return estilo;
+  return estilo.categorias.find((k) => String(k.valor) === String(props[estilo.campo])) || { color: "#888888" };
+}
+
+function simbolo(estilo, props) {
+  const k = categoria(estilo, props);
+  const ancho = k.ancho ?? estilo.ancho ?? 0.3;
+  return {
+    color: estilo.borde || k.color, fillColor: k.color, opacity: 1,
+    weight: ancho > 0 ? Math.max(0.75, ancho * MM_A_PX) : 0, stroke: ancho > 0,
+    fillOpacity: estilo.relleno ?? 0.12, dashArray: estilo.guiones ? "6 4" : null,
+  };
+}
+
+function leyenda(estilo, features) {
+  if (estilo.tipo !== "categorias") return "";
+  const presentes = new Set(features.map((f) => String((f.properties || {})[estilo.campo])));
+  const filas = estilo.categorias.filter((k) => presentes.has(String(k.valor))).map((k) =>
+    `<span class="leyenda-item"><i style="background:${esc(k.color)}"></i>${esc(k.etiqueta)}</span>`).join("");
+  return filas ? `<span class="leyenda">${filas}</span>` : "";
+}
+
 function popup(props) {
   const filas = Object.entries(props).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
   return `<table>${filas}</table>`;
@@ -60,15 +86,19 @@ async function ver(i) {
   try {
     const datos = await (await fetch(d.ruta)).json();
     if (estado.capa) mapa.removeLayer(estado.capa);
-    const color = COLORES[i % COLORES.length];
+    const estilo = c.estilo || { tipo: "simple", color: COLORES[i % COLORES.length], ancho: 0.5, relleno: 0.12 };
     estado.capa = L.geoJSON(datos, {
-      style: { color, weight: 2, fillOpacity: 0.12 },
-      pointToLayer: (_, latlng) => L.circleMarker(latlng, { radius: 6, color, fillColor: color, fillOpacity: 0.7, weight: 1 }),
+      style: (f) => simbolo(estilo, f.properties || {}),
+      pointToLayer: (f, latlng) => {
+        const s = simbolo(estilo, f.properties || {});
+        return L.circleMarker(latlng, { radius: 6, color: "#ffffff", fillColor: s.fillColor, fillOpacity: 0.9, weight: 1 });
+      },
       onEachFeature: (f, capa) => capa.bindPopup(popup(f.properties || {}), { maxWidth: 360 }),
     }).addTo(mapa);
     mapa.fitBounds(estado.capa.getBounds(), { padding: [30, 30], maxZoom: 15 });
     estado.activo = i;
-    nota.textContent = `${c.titulo} · ${datos.features.length} objeto(s). Pulsa un objeto para ver sus datos.`;
+    nota.innerHTML = `${esc(c.titulo)} · ${datos.features.length} objeto(s). Pulsa un objeto para ver sus datos.` +
+      leyenda(estilo, datos.features);
     pintar();
   } catch (e) {
     nota.textContent = "No se pudo cargar la capa.";

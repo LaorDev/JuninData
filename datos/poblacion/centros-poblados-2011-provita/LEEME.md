@@ -1,6 +1,17 @@
-# Centros poblados del municipio Junín (Censo 2011)
+# Centros poblados de Junín y su población (Censo 2011)
 
-29 centros poblados del municipio Junín con su población, viviendas y hogares del Censo 2011.
+## ¿Qué es?
+
+Los 29 centros poblados del municipio Junín (la ciudad, los pueblos y los caseríos) registrados por el
+Instituto Nacional de Estadística (INE), con su número de habitantes, viviendas y hogares según el Censo 2011.
+Cada lugar aparece como un punto en el mapa.
+
+## ¿Para qué sirve?
+
+Para conocer cuánta gente vivía en cada lugar del municipio en 2011 y ubicar los poblados. La ciudad de Rubio
+aparece como un solo punto con 65.885 habitantes, así que estos datos no permiten ver cifras por barrio.
+
+## Ficha
 
 | | |
 |---|---|

@@ -10,9 +10,14 @@ análisis espaciales.
 
 | Tema | Conjunto | Fuente | Licencia |
 |---|---|---|---|
-| Límites | [Límite del municipio](datos/limites/municipio-provita/) | IGVSB, vía Geoportal Provita | CC BY 4.0 |
-| Límites | [Municipio y parroquias](datos/limites/parroquias-osm/) | OpenStreetMap | ODbL 1.0 |
+| Límites | [Límite del municipio](datos/limites/municipio-osm/) | OpenStreetMap | ODbL 1.0 |
+| Límites | [Parroquias](datos/limites/parroquias-osm/) | OpenStreetMap | ODbL 1.0 |
 | Población | [Centros poblados, Censo 2011](datos/poblacion/centros-poblados-2011-provita/) | IGVSB/INE, vía Geoportal Provita | CC BY 4.0 |
+| Edificaciones | [Edificaciones detectadas en imágenes de satélite](datos/edificaciones/edificaciones-google-osm/) | Google Open Buildings v3, Sentinel-2; recorte con límite OSM | ODbL 1.0 |
+| Ambiente | [Cobertura del suelo 2021](datos/ambiente/cobertura-worldcover-2021-osm/) | ESA WorldCover 10 m; recorte con límite OSM | ODbL 1.0 |
+| Hidrografía | [Ríos y quebradas](datos/hidrografia/rios-osm/) | OpenStreetMap | ODbL 1.0 |
+| Vialidad | [Vías](datos/vialidad/vias-osm/) | OpenStreetMap | ODbL 1.0 |
+| Hidrografía | [Quebradas estimadas a partir del relieve (aproximación)](datos/hidrografia/cauces-copernicus-dem-osm/) | Copernicus DEM GLO-30, Sentinel-2; recorte con límite OSM | ODbL 1.0 + aviso Copernicus |
 
 Cada carpeta trae un `LEEME.md` que explica el conjunto, cómo se obtuvo, cómo citarlo y sus limitaciones.
 
@@ -46,6 +51,9 @@ scripts/
   generar_catalogo.py         arma el sitio web y el catálogo DCAT
   exportar_shapefile.py       crea los Shapefile para los Releases
   descargar_parroquias_osm.py descarga las parroquias desde OpenStreetMap
+  descargar_edificaciones_google.py  edificaciones de Google Open Buildings (ML)
+  descargar_cobertura_worldcover.py  cobertura del suelo de ESA WorldCover
+  generar_cauces_copernicus_dem.py   cauces calculados desde el Copernicus DEM
 sitio/                        página del catálogo (HTML, CSS y JavaScript)
 plantillas/conjunto/          plantilla para agregar un conjunto nuevo
 .github/workflows/            automatizaciones

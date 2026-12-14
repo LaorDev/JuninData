@@ -1,0 +1,149 @@
+{
+  "profile": "data-package",
+  "name": "cobertura-worldcover-2021-osm",
+  "title": "Cobertura del suelo de Junín en 2021 (bosques, pastos y zonas construidas)",
+  "description": "Mapa de lo que cubre el suelo del municipio Junín en 2021: bosques, pastos, zonas construidas, cultivos y otras clases, cada una con un color distinto. Proviene del mapa mundial ESA WorldCover de la Agencia Espacial Europea, elaborado con inteligencia artificial a partir de imágenes de satélite con un detalle de 10 metros. En Junín, el 65 % del territorio es bosque, el 31 % pastos y el 3 % zona construida. Sirve para ver de un vistazo cómo se ocupa el territorio; los cultivos bajo sombra, como el café, suelen aparecer como bosque.",
+  "version": "1.1.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "ambiente",
+  "estado": "publicado",
+  "keywords": [
+    "cobertura del suelo",
+    "uso del suelo",
+    "bosque",
+    "Sentinel-2",
+    "aprendizaje automático",
+    "Junín",
+    "Táchira"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ESA WorldCover 10 m 2021 v200",
+      "path": "https://esa-worldcover.org/en"
+    },
+    {
+      "title": "Mosaico descargado (N06W075)",
+      "path": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06W075_Map.tif"
+    },
+    {
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562), usado para recortar; descargado el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2021",
+    "fin": "2021"
+  },
+  "resources": [
+    {
+      "name": "cobertura-geojson",
+      "path": "junin_cobertura_worldcover_2021.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "codigo",
+            "type": "integer",
+            "description": "Código de clase de WorldCover (10 bosque, 20 arbustal, 30 herbazal, 40 cultivos, 50 construido, 60 suelo desnudo, 80 agua...)"
+          },
+          {
+            "name": "clase",
+            "type": "string",
+            "description": "Nombre de la clase en español"
+          },
+          {
+            "name": "area_ha",
+            "type": "number",
+            "description": "Área del polígono en hectáreas, calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cobertura-gpkg",
+      "path": "junin_cobertura_worldcover_2021.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "cobertura_worldcover_2021"
+    }
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "codigo",
+    "relleno": 0.75,
+    "ancho": 0,
+    "categorias": [
+      {
+        "valor": 10,
+        "etiqueta": "Bosque (cobertura arbórea)",
+        "color": "#1b7837"
+      },
+      {
+        "valor": 20,
+        "etiqueta": "Arbustal",
+        "color": "#a6611a"
+      },
+      {
+        "valor": 30,
+        "etiqueta": "Herbazal / pastos",
+        "color": "#d9ef8b"
+      },
+      {
+        "valor": 40,
+        "etiqueta": "Cultivos",
+        "color": "#f1c40f"
+      },
+      {
+        "valor": 50,
+        "etiqueta": "Área construida",
+        "color": "#e31a1c"
+      },
+      {
+        "valor": 60,
+        "etiqueta": "Suelo desnudo o poca vegetación",
+        "color": "#bdbdbd"
+      },
+      {
+        "valor": 80,
+        "etiqueta": "Agua",
+        "color": "#2c7fb8"
+      },
+      {
+        "valor": 90,
+        "etiqueta": "Humedal herbáceo",
+        "color": "#41b6c4"
+      }
+    ]
+  }
+}

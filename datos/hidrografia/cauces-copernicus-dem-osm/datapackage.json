@@ -1,0 +1,162 @@
+{
+  "profile": "data-package",
+  "name": "cauces-copernicus-dem-osm",
+  "title": "Quebradas estimadas a partir del relieve (aproximación)",
+  "description": "Red aproximada de ríos y quebradas del municipio Junín calculada por computadora a partir del relieve: indica por dónde debería correr el agua según la forma de las montañas y los valles. Es solo una estimación y puede no representar la hidrografía real del municipio: puede marcar quebradas que no existen, desviarse decenas de metros del cauce verdadero o no coincidir con los ríos dentro de la ciudad. Para conocer los ríos tal como existen, consulta la capa «Ríos y quebradas de Junín (OpenStreetMap)». Esta capa es útil para ubicar quebradas pequeñas que aún no están dibujadas y para estudios de drenaje.",
+  "version": "1.2.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "hidrografia",
+  "estado": "publicado",
+  "keywords": [
+    "Junín",
+    "Rubio",
+    "Sentinel-2",
+    "Táchira",
+    "cauces",
+    "hidrografía",
+    "modelo digital de elevación",
+    "quebradas",
+    "río Carapo",
+    "río Quinimarí"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Copernicus DEM GLO-30",
+      "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+    },
+    {
+      "title": "Mosaico descargado (N07 W073)",
+      "path": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_W073_00_DEM/Copernicus_DSM_COG_10_N07_00_W073_00_DEM.tif"
+    },
+    {
+      "title": "Copernicus Sentinel-2 L2A (archivo público en AWS)",
+      "path": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
+    },
+    {
+      "title": "Edificaciones de Junín (Google Open Buildings v3, conjunto edificaciones/edificaciones-google-osm)",
+      "path": "https://sites.research.google/open-buildings/"
+    },
+    {
+      "title": "Licencia de Copernicus DEM GLO-30",
+      "path": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf"
+    },
+    {
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562), usado para recortar; descargado el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright Cauces: JuninData (2026), produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Contains modified Copernicus Sentinel data 2025-2026. Edificaciones de apoyo: Google Open Buildings v3.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2011",
+    "fin": "2026"
+  },
+  "resources": [
+    {
+      "name": "cauces-geojson",
+      "path": "junin_cauces_copernicus_dem.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "orden_strahler",
+            "type": "integer",
+            "description": "Orden de Strahler: 1 = quebrada de cabecera; sube en uno cuando se juntan dos cauces del mismo orden. En Junín llega a 4"
+          },
+          {
+            "name": "area_drenada_km2",
+            "type": "number",
+            "description": "Área que drena hacia la mitad del tramo, en km² (incluye la que está fuera del municipio)"
+          },
+          {
+            "name": "longitud_m",
+            "type": "number",
+            "description": "Longitud del tramo en metros, calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "fraccion_urbana",
+            "type": "number",
+            "description": "Fracción del tramo que pasa por zona construida (0 a 1)"
+          },
+          {
+            "name": "ndvi_medio",
+            "type": "number",
+            "description": "NDVI medio de Sentinel-2 2025-2026 a lo largo del tramo; en la ciudad, valores altos indican vegetación de ribera"
+          },
+          {
+            "name": "dentro_del_limite",
+            "type": "boolean",
+            "description": "true si el tramo está dentro del límite municipal de OpenStreetMap; false si está en el margen de 200 m (solo ríos de orden 3 o más)"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cauces-gpkg",
+      "path": "junin_cauces_copernicus_dem.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "cauces_copernicus_dem"
+    }
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "orden_strahler",
+    "guiones": true,
+    "categorias": [
+      {
+        "valor": 1,
+        "etiqueta": "Orden 1 (quebradas de cabecera)",
+        "color": "#6baed6",
+        "ancho": 0.25
+      },
+      {
+        "valor": 2,
+        "etiqueta": "Orden 2",
+        "color": "#6baed6",
+        "ancho": 0.35
+      },
+      {
+        "valor": 3,
+        "etiqueta": "Orden 3",
+        "color": "#4292c6",
+        "ancho": 0.5
+      },
+      {
+        "valor": 4,
+        "etiqueta": "Orden 4 (ríos principales)",
+        "color": "#4292c6",
+        "ancho": 0.7
+      }
+    ]
+  }
+}

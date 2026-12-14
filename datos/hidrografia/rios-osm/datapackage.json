@@ -1,0 +1,149 @@
+{
+  "profile": "data-package",
+  "name": "rios-osm",
+  "title": "Ríos y quebradas de Junín (OpenStreetMap)",
+  "description": "Ríos y quebradas del municipio Junín con sus nombres (Carapo, Quinimarí, La Lejía y otros), dibujados por la comunidad de OpenStreetMap. Es la referencia principal de hidrografía de este portal. Incluye una franja de 200 m alrededor del municipio para no dejar fuera los ríos que marcan su límite, como el Quinimarí. Algunas quebradas pequeñas todavía no están dibujadas; si conoces una, puedes agregarla en OpenStreetMap.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "hidrografia",
+  "estado": "publicado",
+  "keywords": [
+    "hidrografía",
+    "ríos",
+    "quebradas",
+    "río Carapo",
+    "río Quinimarí",
+    "OpenStreetMap",
+    "Junín",
+    "Rubio",
+    "Táchira"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap: vías con waterway=river, stream, canal o drain (API 0.6, consulta por cuadros); descargado el 2026-12-14",
+      "path": "https://www.openstreetmap.org/"
+    },
+    {
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562)",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2026",
+    "fin": "2026"
+  },
+  "resources": [
+    {
+      "name": "rios-geojson",
+      "path": "junin_rios_osm.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "osm_id",
+            "type": "integer",
+            "description": "Identificador de la vía en OpenStreetMap (https://www.openstreetmap.org/way/<osm_id>)"
+          },
+          {
+            "name": "tipo",
+            "type": "string",
+            "description": "río, quebrada, canal o desagüe"
+          },
+          {
+            "name": "waterway",
+            "type": "string",
+            "description": "Etiqueta waterway original de OpenStreetMap"
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "description": "Nombre en OpenStreetMap (vacío si no tiene)"
+          },
+          {
+            "name": "intermitente",
+            "type": "boolean",
+            "description": "true si en OSM está marcado como intermitente (intermittent=yes)"
+          },
+          {
+            "name": "dentro_del_limite",
+            "type": "boolean",
+            "description": "true si el tramo está dentro del límite municipal; false si está en el margen de 200 m"
+          },
+          {
+            "name": "longitud_m",
+            "type": "number",
+            "description": "Longitud del tramo en metros, calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "fecha_descarga",
+            "type": "date",
+            "description": "Fecha en que se descargó de OpenStreetMap"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rios-gpkg",
+      "path": "junin_rios_osm.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "rios_osm"
+    }
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "tipo",
+    "categorias": [
+      {
+        "valor": "río",
+        "etiqueta": "Río",
+        "color": "#08519c",
+        "ancho": 0.9
+      },
+      {
+        "valor": "quebrada",
+        "etiqueta": "Quebrada",
+        "color": "#3182bd",
+        "ancho": 0.45
+      },
+      {
+        "valor": "canal",
+        "etiqueta": "Canal",
+        "color": "#6baed6",
+        "ancho": 0.35
+      },
+      {
+        "valor": "desagüe",
+        "etiqueta": "Desagüe",
+        "color": "#6baed6",
+        "ancho": 0.25
+      }
+    ]
+  }
+}

@@ -4,3 +4,7 @@ geopandas>=1.0
 pyogrio>=0.10
 shapely>=2.0
 pyproj>=3.6
+# Para los scripts de edificaciones, cobertura del suelo y cauces.
+pandas>=2.0
+rasterio>=1.3
+pysheds>=0.4

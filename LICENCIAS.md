@@ -6,7 +6,19 @@ indicada en su `LEEME.md` y en el campo `licenses` de su `datapackage.json`.
 | Licencia | Conjuntos | Qué permite | Qué exige |
 |---|---|---|---|
 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | Datos de Provita (IGVSB, INE) | Usar, modificar y redistribuir, también con fines comerciales | Citar la fuente («Cómo citarlo» en cada LEEME) |
-| [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | Datos de OpenStreetMap | Usar, modificar y redistribuir | Citar «© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright» y, si publicas una base de datos derivada, publicarla también con ODbL |
+| [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | Datos de OpenStreetMap y capas recortadas con el límite municipal de OSM (edificaciones de Google Open Buildings, cobertura ESA WorldCover, cauces del Copernicus DEM) | Usar, modificar y redistribuir | Citar «© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright» y, si publicas una base de datos derivada, publicarla también con ODbL |
+
+### Copernicus (Sentinel y DEM)
+
+Los datos de Copernicus son gratuitos y se pueden redistribuir y modificar, pero cada conjunto derivado
+debe llevar el aviso de su fuente:
+
+- Sentinel-1 y Sentinel-2: «Contains modified Copernicus Sentinel data [año]».
+- Copernicus DEM GLO-30: «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+  and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved»,
+  más la exención de responsabilidad que trae el LEEME de `hidrografia/cauces-copernicus-dem-osm`.
+
+El aviso va en la `atribucion` y en el `LEEME.md` de cada conjunto, junto a la licencia del conjunto.
 
 ## Reglas para contribuir datos
 
