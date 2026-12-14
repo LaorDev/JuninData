@@ -1,9 +1,9 @@
 {
   "profile": "data-package",
-  "name": "cauces-copernicus-dem",
+  "name": "cauces-copernicus-dem-osm",
   "title": "Cauces de Junín calculados desde el relieve y ajustados con Sentinel-2",
-  "description": "Red estimada de ríos y quebradas del municipio Junín, estado Táchira, con un margen de 500 m alrededor del límite municipal para incluir los ríos limítrofes, como el Quinimarí. Se calcula con un análisis hidrológico D8 sobre el Copernicus DEM GLO-30 pasado a 10 m. En las zonas urbanas el relieve se ajusta con una imagen Sentinel-2 sin nubes (2025-2026) y la capa de edificaciones: las manzanas se suben y los corredores de vegetación de ribera se bajan, para que los ríos sigan su cauce actual. Se eliminaron las quebradas pequeñas que cruzaban manzanas sin rastro en la imagen. Son 291 km dentro del municipio y 33 km de ríos principales en el margen. Es una estimación, no el cauce medido en campo. No proviene de OpenStreetMap ni de Google Maps.",
-  "version": "1.1.0",
+  "description": "Red estimada de ríos y quebradas del municipio Junín, estado Táchira, con un margen de 200 m alrededor del límite municipal de OpenStreetMap para incluir los ríos limítrofes, como el Quinimarí. Se calcula con un análisis hidrológico D8 sobre el Copernicus DEM GLO-30 pasado a 10 m. En las zonas urbanas el relieve se ajusta con una imagen Sentinel-2 sin nubes (2025-2026) y la capa de edificaciones, para que los ríos sigan su cauce actual; se eliminaron las quebradas pequeñas que cruzaban manzanas sin rastro en la imagen. Son 307 km dentro del municipio y 23 km de ríos principales en el margen. Es una estimación, no el cauce medido en campo. Se publica con ODbL porque se recorta con el límite de OpenStreetMap.",
+  "version": "1.2.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",
   "tema": "hidrografia",
@@ -22,9 +22,9 @@
   ],
   "licenses": [
     {
-      "name": "CC-BY-4.0",
-      "title": "Creative Commons Atribución 4.0",
-      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
     }
   ],
   "sources": [
@@ -41,7 +41,7 @@
       "path": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
     },
     {
-      "title": "Edificaciones de Junín (Google Open Buildings v3, conjunto edificaciones/edificaciones-google-open-buildings)",
+      "title": "Edificaciones de Junín (Google Open Buildings v3, conjunto edificaciones/edificaciones-google-osm)",
       "path": "https://sites.research.google/open-buildings/"
     },
     {
@@ -49,11 +49,11 @@
       "path": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf"
     },
     {
-      "title": "Límite municipal: IGVSB (2021), vía Geoportal Provita",
-      "path": "https://geoportal.provita.org.ve/"
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562), usado para recortar; descargado el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
     }
   ],
-  "atribucion": "Cauces: JuninData (2026), CC BY 4.0, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Contains modified Copernicus Sentinel data 2025-2026. Edificaciones de apoyo: Google Open Buildings v3, CC BY 4.0.",
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright Cauces: JuninData (2026), produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Contains modified Copernicus Sentinel data 2025-2026. Edificaciones de apoyo: Google Open Buildings v3.",
   "contributors": [
     {
       "title": "Alejo",
@@ -105,7 +105,7 @@
           {
             "name": "dentro_del_limite",
             "type": "boolean",
-            "description": "true si el tramo está dentro del límite del IGVSB; false si está en el margen de 500 m (solo ríos de orden 3 o más)"
+            "description": "true si el tramo está dentro del límite municipal de OpenStreetMap; false si está en el margen de 200 m (solo ríos de orden 3 o más)"
           },
           {
             "name": "fuente",

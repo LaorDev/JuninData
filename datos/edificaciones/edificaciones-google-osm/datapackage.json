@@ -1,9 +1,9 @@
 {
   "profile": "data-package",
-  "name": "edificaciones-google-open-buildings",
+  "name": "edificaciones-google-osm",
   "title": "Edificaciones de Junín detectadas con ML y verificadas con satélite (Google Open Buildings)",
-  "description": "43.332 huellas (polígonos) de edificaciones del municipio Junín, estado Táchira. Parten de Google Open Buildings v3 (detección con ML sobre imágenes de alta resolución, inferencia de mayo de 2023) y se revisaron contra dos fuentes satelitales: Open Buildings 2.5D Temporal 2023 (presencia y altura de edificios estimadas desde Sentinel-2) y una imagen Sentinel-2 sin nubes de 2025-2026 (NDVI). Se unieron las piezas de edificios grandes partidos (por ejemplo, la iglesia de Rubio), se eliminaron las piezas sueltas de menos de 20 m² y 2.163 detecciones que los satélites no confirman. No proviene de OpenStreetMap ni de Google Maps.",
-  "version": "1.1.0",
+  "description": "43.418 huellas (polígonos) de edificaciones del municipio Junín, estado Táchira. Parten de Google Open Buildings v3 (detección con ML sobre imágenes de alta resolución, inferencia de mayo de 2023) y se revisaron contra dos fuentes satelitales: Open Buildings 2.5D Temporal 2023 (presencia y altura estimadas desde Sentinel-2) y una imagen Sentinel-2 sin nubes de 2025-2026 (NDVI). Se unieron las piezas de edificios grandes partidos (por ejemplo, la iglesia de Rubio), se eliminaron las piezas sueltas de menos de 20 m² y 2.578 detecciones que los satélites no confirman. Las geometrías no vienen de OpenStreetMap ni de Google Maps; se recortan con el límite municipal de OpenStreetMap, por eso se publican con ODbL.",
+  "version": "1.2.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",
   "tema": "edificaciones",
@@ -21,9 +21,9 @@
   ],
   "licenses": [
     {
-      "name": "CC-BY-4.0",
-      "title": "Creative Commons Atribución 4.0",
-      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
     }
   ],
   "sources": [
@@ -44,11 +44,11 @@
       "path": "https://registry.opendata.aws/sentinel-2-l2a-cogs/"
     },
     {
-      "title": "Límite municipal: IGVSB (2021), vía Geoportal Provita",
-      "path": "https://geoportal.provita.org.ve/"
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562), usado para recortar; descargado el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
     }
   ],
-  "atribucion": "Edificaciones: Google Open Buildings v3 y 2.5D Temporal (CC BY 4.0), revisadas por JuninData. Contains modified Copernicus Sentinel data 2025-2026. https://sites.research.google/open-buildings/",
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright Edificaciones: Google Open Buildings v3 y 2.5D Temporal, revisadas por JuninData. Contains modified Copernicus Sentinel data 2025-2026. https://sites.research.google/open-buildings/",
   "contributors": [
     {
       "title": "Alejo",

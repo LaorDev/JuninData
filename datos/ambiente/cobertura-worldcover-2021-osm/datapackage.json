@@ -1,9 +1,9 @@
 {
   "profile": "data-package",
-  "name": "cobertura-worldcover-2021",
+  "name": "cobertura-worldcover-2021-osm",
   "title": "Cobertura del suelo de Junín 2021 (ESA WorldCover, 10 m)",
-  "description": "Polígonos de cobertura del suelo del municipio Junín, estado Táchira, tomados del mapa global ESA WorldCover 2021 (versión 200, píxeles de 10 m), que la Agencia Espacial Europea generó con aprendizaje automático sobre imágenes Sentinel-1 y Sentinel-2. Se eliminaron las manchas de menos de 0,5 ha y se recortó al límite municipal del IGVSB. Resultado: 65 % bosque, 32 % herbazal o pastos y 3 % área construida. No proviene de OpenStreetMap ni de Google Maps.",
-  "version": "1.0.0",
+  "description": "Polígonos de cobertura del suelo del municipio Junín, estado Táchira, tomados del mapa global ESA WorldCover 2021 (versión 200, píxeles de 10 m), que la Agencia Espacial Europea generó con aprendizaje automático sobre imágenes Sentinel-1 y Sentinel-2. Se eliminaron las manchas de menos de 0,5 ha y se recortó al límite municipal de OpenStreetMap. Resultado: 65 % bosque, 31 % herbazal o pastos y 3 % área construida. Se publica con ODbL porque se recorta con el límite de OpenStreetMap; WorldCover es CC BY 4.0 y su atribución se conserva.",
+  "version": "1.1.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",
   "tema": "ambiente",
@@ -19,9 +19,9 @@
   ],
   "licenses": [
     {
-      "name": "CC-BY-4.0",
-      "title": "Creative Commons Atribución 4.0",
-      "path": "https://creativecommons.org/licenses/by/4.0/deed.es"
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
     }
   ],
   "sources": [
@@ -34,11 +34,11 @@
       "path": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06W075_Map.tif"
     },
     {
-      "title": "Límite municipal: IGVSB (2021), vía Geoportal Provita",
-      "path": "https://geoportal.provita.org.ve/"
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562), usado para recortar; descargado el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
     }
   ],
-  "atribucion": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0.",
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.",
   "contributors": [
     {
       "title": "Alejo",

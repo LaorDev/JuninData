@@ -8,7 +8,8 @@ Uso (desde la raíz del repositorio):
     python scripts/descargar_cobertura_worldcover.py
 
 Qué hace, paso a paso:
-    1. Lee el límite municipal de Provita (datos/limites/municipio-provita).
+    1. Lee el límite municipal de OpenStreetMap (datos/limites/parroquias-osm),
+       más exacto que el de Provita.
     2. Lee del archivo de ESA, sin descargarlo entero, solo la ventana que
        cubre Junín (el archivo es un GeoTIFF optimizado para la nube, COG).
     3. Elimina manchas de menos de MIN_PIXELES píxeles para que la capa no
@@ -19,9 +20,11 @@ Qué hace, paso a paso:
 ESA WorldCover es un mapa global hecho con aprendizaje automático sobre
 imágenes Sentinel-1 y Sentinel-2. No usa OpenStreetMap ni Google Maps.
 
-Licencia de los datos: CC BY 4.0.
-Cítalos así: © ESA WorldCover project 2021 / Contains modified Copernicus
-Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0.
+Licencia de los datos: ODbL 1.0 (la capa se recorta con el límite municipal de
+OpenStreetMap; WorldCover es CC BY 4.0 y permite publicar la adaptación así).
+Cítalos así: © colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data
+(2021) processed by ESA WorldCover consortium.
 """
 import json
 import datetime
@@ -34,9 +37,10 @@ from rasterio.features import shapes, sieve
 from rasterio.windows import from_bounds
 from shapely.geometry import shape
 
+from comun import limite_municipal
+
 RAIZ = Path(__file__).resolve().parent.parent
-LIMITE = RAIZ / "datos" / "limites" / "municipio-provita" / "junin_municipio_provita.geojson"
-CARPETA = RAIZ / "datos" / "ambiente" / "cobertura-worldcover-2021"
+CARPETA = RAIZ / "datos" / "ambiente" / "cobertura-worldcover-2021-osm"
 NOMBRE = "junin_cobertura_worldcover_2021"
 
 # Mosaico de 3 x 3 grados que contiene a Junín (latitud 6 a 9 N, longitud 75 a 72 O).
@@ -60,12 +64,11 @@ CLASES = {
     100: "Musgos y líquenes",
 }
 
-LICENCIA = "CC BY 4.0, ESA WorldCover 2021"
+LICENCIA = "ODbL 1.0, © colaboradores de OpenStreetMap"
 
 
 def main():
-    limite = gpd.read_file(LIMITE).to_crs("EPSG:4326")
-    municipio = limite.geometry.union_all()
+    municipio = limite_municipal("EPSG:4326")
 
     print("Leyendo la ventana de Junín en WorldCover...", flush=True)
     with rasterio.open(URL) as src:

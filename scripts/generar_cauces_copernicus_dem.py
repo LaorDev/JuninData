@@ -31,7 +31,9 @@ Qué hace, paso a paso:
        línea del límite no coincide exactamente con el río. En ese margen solo
        se conservan los ríos de orden 3 o más.
 
-Licencia de esta capa: CC BY 4.0, con el aviso obligatorio de Copernicus:
+Licencia de esta capa: ODbL 1.0, porque se recorta con el límite municipal de
+OpenStreetMap (© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright).
+Además lleva el aviso obligatorio de Copernicus:
     produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
     Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
     Union and ESA; all rights reserved. Contains modified Copernicus Sentinel
@@ -62,12 +64,13 @@ from shapely.geometry import shape
 if not hasattr(np, "in1d"):
     np.in1d = np.isin
 
+from comun import limite_municipal
+
 RAIZ = Path(__file__).resolve().parent.parent
-LIMITE = RAIZ / "datos" / "limites" / "municipio-provita" / "junin_municipio_provita.geojson"
-EDIFICACIONES = (RAIZ / "datos" / "edificaciones" / "edificaciones-google-open-buildings"
+EDIFICACIONES = (RAIZ / "datos" / "edificaciones" / "edificaciones-google-osm"
                  / "junin_edificaciones_google.gpkg")
 IMAGEN_S2 = RAIZ / "_imagenes" / "sentinel2_junin.tif"
-CARPETA = RAIZ / "datos" / "hidrografia" / "cauces-copernicus-dem"
+CARPETA = RAIZ / "datos" / "hidrografia" / "cauces-copernicus-dem-osm"
 NOMBRE = "junin_cauces_copernicus_dem"
 
 # Mosaico de 1 x 1 grado que contiene a Junín (latitud 7 a 8 N, longitud 73 a 72 O).
@@ -78,7 +81,7 @@ CELDA_M = 10
 
 # --- Parámetros (ajústalos y vuelve a correr el script) ---
 MARGEN_HIDROLOGIA_M = 5000  # margen para contar el agua que llega desde fuera
-MARGEN_LIMITE_M = 500  # margen alrededor del límite municipal al recortar
+MARGEN_LIMITE_M = 200  # margen alrededor del límite municipal al recortar
 ORDEN_MINIMO_MARGEN = 3  # en ese margen solo se dejan ríos de este orden o mayor
 AREA_MINIMA_KM2 = 0.5  # una celda es cauce si drena más que esto
 # Zona urbana: celdas con más de DENSIDAD_URBANA de su entorno (RADIO_URBANO_M) construido.
@@ -91,7 +94,7 @@ PROFUNDIDAD_CAUCE_M = 3.0
 # construida y su NDVI medio es menor que NDVI_RIBERA.
 FRACCION_URBANA_MAX = 0.5
 
-LICENCIA = "CC BY 4.0, derivado de Copernicus DEM GLO-30 y Sentinel-2"
+LICENCIA = "ODbL 1.0, © colaboradores de OpenStreetMap"
 
 
 def grilla_trabajo(caja_utm):
@@ -139,8 +142,7 @@ def ajustar_con_satelite(dem, transformacion, forma):
 
 def main():
     warnings.filterwarnings("ignore", category=RuntimeWarning)
-    limite = gpd.read_file(LIMITE).to_crs(CRS_TRABAJO)
-    municipio = limite.geometry.union_all()
+    municipio = limite_municipal(CRS_TRABAJO)
     zona = municipio.buffer(MARGEN_LIMITE_M)
     transformacion, forma = grilla_trabajo(municipio.buffer(MARGEN_HIDROLOGIA_M).bounds)
     print(f"Grilla de trabajo: {forma[1]} x {forma[0]} celdas de {CELDA_M} m", flush=True)

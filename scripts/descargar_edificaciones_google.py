@@ -8,7 +8,8 @@ Uso (desde la raíz del repositorio):
     python scripts/descargar_edificaciones_google.py
 
 Qué hace, paso a paso:
-    1. Lee el límite municipal de Provita (datos/limites/municipio-provita).
+    1. Lee el límite municipal de OpenStreetMap (datos/limites/parroquias-osm),
+       más exacto que el de Provita.
     2. Descarga, sin guardarlo en disco, el archivo de Open Buildings v3 de la
        celda S2 que cubre Junín (unos 125 MB comprimidos) y se queda con los
        edificios cuyo centro cae dentro del municipio.
@@ -30,11 +31,13 @@ Qué hace, paso a paso:
 
 No usa nada de OpenStreetMap ni de Google Maps.
 
-Licencia de los datos: CC BY 4.0 (Google también ofrece Open Buildings con
-ODbL; aquí se usa CC BY 4.0 para no depender de OpenStreetMap).
+Licencia de los datos: ODbL 1.0. La capa se recorta con el límite municipal de
+OpenStreetMap, así que se publica con ODbL (Google ofrece Open Buildings también
+con ODbL).
 Cítalos así:
-    Edificaciones: Google Open Buildings v3 y 2.5D Temporal (CC BY 4.0), revisadas
-    por JuninData con datos modificados de Copernicus Sentinel 2025-2026.
+    © colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright
+    Edificaciones: Google Open Buildings v3 y 2.5D Temporal, revisadas por
+    JuninData. Contains modified Copernicus Sentinel data 2025-2026.
 """
 import csv
 import datetime
@@ -57,9 +60,10 @@ import shapely
 from shapely import wkt
 from shapely.geometry import MultiPolygon
 
+from comun import limite_municipal
+
 RAIZ = Path(__file__).resolve().parent.parent
-LIMITE = RAIZ / "datos" / "limites" / "municipio-provita" / "junin_municipio_provita.geojson"
-CARPETA = RAIZ / "datos" / "edificaciones" / "edificaciones-google-open-buildings"
+CARPETA = RAIZ / "datos" / "edificaciones" / "edificaciones-google-osm"
 NOMBRE = "junin_edificaciones_google"
 IMAGEN_S2 = RAIZ / "_imagenes" / "sentinel2_junin.tif"
 
@@ -86,7 +90,7 @@ PRESENCIA_MINIMA = 0.2  # por debajo, el modelo de 2023 no ve edificio ahí
 CONFIANZA_SEGURA = 0.75  # con esta confianza no se descarta aunque no se confirme
 NDVI_VEGETACION = 0.65  # NDVI más alto que esto es vegetación densa
 
-LICENCIA = "CC BY 4.0, Google Open Buildings v3"
+LICENCIA = "ODbL 1.0, © colaboradores de OpenStreetMap"
 
 
 def leer_celda(celda, caja):
@@ -233,8 +237,7 @@ def verificar(capa):
 
 
 def main():
-    limite = gpd.read_file(LIMITE).to_crs("EPSG:4326")
-    municipio = limite.geometry.union_all()
+    municipio = limite_municipal("EPSG:4326")
     filas = []
     for celda in CELDAS_S2:
         filas += leer_celda(celda, municipio.bounds)

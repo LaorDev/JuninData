@@ -71,3 +71,24 @@ def ruta_relativa(p):
 def es_url(ruta):
     """True si el recurso apunta a un archivo fuera de Git (por ejemplo, en un Release)."""
     return str(ruta).startswith(("http://", "https://"))
+
+
+# Límite municipal que usan los scripts para recortar las capas: el de
+# OpenStreetMap (relación 3324562), que es más exacto que el de Provita.
+LIMITE_OSM = DATOS / "limites" / "parroquias-osm" / "junin_parroquias_osm.geojson"
+ATRIBUCION_OSM = "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright"
+
+
+def limite_municipal(crs="EPSG:4326"):
+    """
+    Devuelve el polígono del municipio Junín según OpenStreetMap, en el CRS pedido.
+
+    Se usa solo para decidir qué objetos de otras fuentes quedan dentro de Junín
+    (y para recortarlos); no se copia en las capas. Igual se cita a OSM en el
+    LEEME de cada conjunto.
+    """
+    import geopandas as gpd  # se importa aquí para que comun.py no exija geopandas
+
+    capa = gpd.read_file(LIMITE_OSM)
+    municipio = capa[capa["nivel"] == "municipio"].to_crs(crs)
+    return municipio.geometry.union_all()
