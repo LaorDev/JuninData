@@ -1,0 +1,173 @@
+{
+  "profile": "data-package",
+  "name": "zonas-inundables-hand-osm",
+  "title": "Zonas inundables aproximadas (estimación con HAND)",
+  "description": "ESTIMACIÓN, NO ES UN MAPA OFICIAL DE RIESGO. Zonas del municipio Junín que quedan pocos metros por encima del río al que drenan y que, por eso, podrían inundarse en una crecida. Se calculan con el índice HAND (altura sobre el drenaje más cercano) a partir del modelo de elevación Copernicus DEM GLO-30 y los ríos de OpenStreetMap, en tres niveles: alta (0 a 2 m sobre el río), media (2 a 5 m) y baja (5 a 10 m). Cada zona indica el río más cercano y cuántas edificaciones tiene. No considera caudales, lluvias, puentes, muros ni canalizaciones, y el modelo de 30 m no ve los detalles del cauce dentro de la ciudad. Sirve para orientar estudios, priorizar visitas de campo y como punto de partida para un futuro sistema de alerta temprana; no debe usarse para decidir sobre una vivienda concreta sin un estudio hidráulico.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "riesgos",
+  "estado": "publicado",
+  "keywords": [
+    "Junín",
+    "Rubio",
+    "Táchira",
+    "inundaciones",
+    "riesgo",
+    "HAND",
+    "río Carapo",
+    "quebrada La Lejía",
+    "alerta temprana",
+    "Copernicus DEM"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Copernicus DEM GLO-30",
+      "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+    },
+    {
+      "title": "Mosaico descargado (N07 W073)",
+      "path": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_W073_00_DEM/Copernicus_DSM_COG_10_N07_00_W073_00_DEM.tif"
+    },
+    {
+      "title": "Licencia de Copernicus DEM GLO-30",
+      "path": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf"
+    },
+    {
+      "title": "OpenStreetMap: ríos y quebradas (waterway=river y stream) del conjunto hidrografia/rios-osm; descargado el 2026-12-14",
+      "path": "https://www.openstreetmap.org/"
+    },
+    {
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562), usado para recortar; descargado el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    },
+    {
+      "title": "Edificaciones de Junín (Google Open Buildings v3, conjunto edificaciones/edificaciones-google-osm), solo para contarlas",
+      "path": "https://sites.research.google/open-buildings/"
+    },
+    {
+      "title": "Método HAND: Nobre et al. (2011), Journal of Hydrology 404, 13-29",
+      "path": "https://doi.org/10.1016/j.jhydrol.2011.03.051"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright Zonas inundables: JuninData (2026), produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Edificaciones: Google Open Buildings v3.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2011",
+    "fin": "2026"
+  },
+  "resources": [
+    {
+      "name": "zonas-geojson",
+      "path": "junin_zonas_inundables_hand.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "clase",
+            "type": "integer",
+            "description": "1 = alta, 2 = media, 3 = baja"
+          },
+          {
+            "name": "susceptibilidad",
+            "type": "string",
+            "description": "Susceptibilidad aproximada a inundación: alta, media o baja"
+          },
+          {
+            "name": "descripcion",
+            "type": "string",
+            "description": "Qué significa el nivel, en palabras"
+          },
+          {
+            "name": "hand_medio_m",
+            "type": "number",
+            "description": "Altura media de la zona sobre el río al que drena (HAND), en metros"
+          },
+          {
+            "name": "area_ha",
+            "type": "number",
+            "description": "Área de la zona en hectáreas, calculada en EPSG:2201"
+          },
+          {
+            "name": "edificaciones",
+            "type": "integer",
+            "description": "Edificaciones (Google Open Buildings) cuyo centro cae dentro de la zona"
+          },
+          {
+            "name": "rio_cercano",
+            "type": "string",
+            "description": "Nombre en OpenStreetMap del río o quebrada con nombre más cercano (a menos de 500 m); vacío si no hay"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zonas-gpkg",
+      "path": "junin_zonas_inundables_hand.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "zonas_inundables_hand"
+    },
+    {
+      "name": "hand-tif",
+      "path": "junin_hand_m.tif",
+      "format": "tif",
+      "mediatype": "image/tiff; application=geotiff",
+      "description": "Índice HAND: altura en metros (un decimal) sobre el río de OSM al que drena cada celda, hasta 30 m. Grilla de 1/3 de segundo de arco (unos 10 m) en EPSG:4326."
+    }
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "clase",
+    "relleno": 0.55,
+    "ancho": 0,
+    "categorias": [
+      {
+        "valor": 1,
+        "etiqueta": "Alta (0-2 m sobre el río)",
+        "color": "#08519c",
+        "ancho": 0
+      },
+      {
+        "valor": 2,
+        "etiqueta": "Media (2-5 m)",
+        "color": "#4292c6",
+        "ancho": 0
+      },
+      {
+        "valor": 3,
+        "etiqueta": "Baja (5-10 m)",
+        "color": "#9ecae1",
+        "ancho": 0
+      }
+    ]
+  }
+}

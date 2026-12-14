@@ -15,7 +15,7 @@ from datetime import date
 import pyogrio
 import shapely
 
-from comun import (CAJA_JUNIN, DATOS, FORMATOS_GEO, FORMATOS_PERMITIDOS,
+from comun import (CAJA_JUNIN, DATOS, FORMATOS_GEO, FORMATOS_PERMITIDOS, FORMATOS_RASTER,
                    LICENCIAS, MAX_MB, TEMAS, conjuntos, es_url,
                    leer_paquete, ruta_relativa)
 
@@ -113,6 +113,27 @@ def revisar_capa(donde, ruta, recurso):
             error(donde, f"'schema.fields' describe columnas que no existen en los datos: {', '.join(sobran)}.")
 
 
+def revisar_raster(donde, ruta):
+    """Revisa un GeoTIFF: que se pueda abrir, que esté en EPSG:4326 y que caiga en Junín."""
+    try:
+        import rasterio
+    except ImportError:
+        aviso(donde, "no se revisó el ráster porque falta la librería rasterio (pip install -r requirements.txt).")
+        return
+    try:
+        with rasterio.open(ruta) as r:
+            crs = r.crs.to_string().upper() if r.crs else ""
+            oeste, sur, este, norte = r.bounds
+    except Exception as e:  # noqa: BLE001
+        error(donde, f"no se pudo leer el ráster ({e}).")
+        return
+    if crs not in CRS_VALIDOS:
+        error(donde, f"el sistema de referencia del ráster es '{crs or 'desconocido'}'. Publica en EPSG:4326.")
+    o, s, e, n = CAJA_JUNIN
+    if oeste < o or sur < s or este > e or norte > n:
+        error(donde, f"el ráster se sale de la zona de Junín (extensión {oeste:.3f}, {sur:.3f}, {este:.3f}, {norte:.3f}).")
+
+
 def revisar_recursos(carpeta, paq):
     nombres = set()
     for rec in paq.get("resources", []):
@@ -147,6 +168,8 @@ def revisar_recursos(carpeta, paq):
                          "y pon el enlace en 'path' (ver CONTRIBUIR.md).")
         if fmt in FORMATOS_GEO:
             revisar_capa(ruta_relativa(ruta), ruta, rec)
+        elif fmt in FORMATOS_RASTER:
+            revisar_raster(ruta_relativa(ruta), ruta)
 
 
 def revisar_archivos_sueltos(declarados):

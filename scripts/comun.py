@@ -29,7 +29,8 @@ CAJA_JUNIN = (-72.8, 7.2, -71.9, 8.1)  # (oeste, sur, este, norte)
 
 FORMATOS_GEO = {"geojson", "gpkg"}
 FORMATOS_TABLA = {"csv"}
-FORMATOS_PERMITIDOS = FORMATOS_GEO | FORMATOS_TABLA
+FORMATOS_RASTER = {"tif"}  # GeoTIFF: pendientes, elevación, HAND...
+FORMATOS_PERMITIDOS = FORMATOS_GEO | FORMATOS_TABLA | FORMATOS_RASTER
 
 # Licencias aceptadas (identificadores SPDX).
 LICENCIAS = {
