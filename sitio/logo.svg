@@ -1,25 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JuninData">
-  <!-- Logo de JuninData: fachada de la Iglesia Santa Bárbara de Rubio (licencia MIT, como el sitio). -->
+  <!-- Logo de JuninData: Iglesia Santa Bárbara de Rubio (licencia MIT, como el sitio). -->
   <title>JuninData</title>
-  <defs>
-    <mask id="huecos">
-      <rect width="64" height="64" fill="#fff"/>
-      <!-- rosetón y tres arcos ojivales, recortados de la fachada -->
-      <circle cx="32" cy="27" r="3.2" fill="#000"/>
-      <path d="M27 58V45.5A10 10 0 0 1 32 36.8A10 10 0 0 1 37 45.5V58Z" fill="#000"/>
-      <path d="M20.5 58V49A5 5 0 0 1 23 44.7A5 5 0 0 1 25.5 49V58Z" fill="#000"/>
-      <path d="M38.5 58V49A5 5 0 0 1 41 44.7A5 5 0 0 1 43.5 49V58Z" fill="#000"/>
-    </mask>
-  </defs>
-  <g fill="#1d6b4f" mask="url(#huecos)">
-    <!-- torres con agujas -->
-    <path d="M8 58V23L13 7L18 23V58Z"/>
-    <path d="M46 58V23L51 7L56 23V58Z"/>
-    <!-- cuerpo central con frontón -->
-    <path d="M18 58V33L32 17L46 33V58Z"/>
+  <rect width="64" height="64" rx="14" fill="#1d6b4f"/>
+  <g transform="translate(6.4 7.2) scale(.8)">
+    <defs><mask id="m"><rect x="-10" y="-10" width="84" height="84" fill="#fff"/><g fill="#000">
+      <circle cx="32" cy="27" r="3.4"/><path d="M11.6 40V32A2.8000000000000007 2.8000000000000007 0 0 1 13.0 29.58A2.8000000000000007 2.8000000000000007 0 0 1 14.4 32V40Z"/><path d="M49.6 40V32A2.799999999999997 2.799999999999997 0 0 1 51.0 29.58A2.799999999999997 2.799999999999997 0 0 1 52.4 32V40Z"/></g></mask></defs>
+    <!-- torres, agujas y cuerpo central -->
+    <g fill="#fff" mask="url(#m)"><path d="M8 58V23L13 7L18 23V58Z"/><path d="M46 58V23L51 7L56 23V58Z"/><path d="M18 58V33L32 17L46 33V58Z"/></g>
+    <!-- detalles: separación de las torres, cornisas, borde del frontón y gablete de la puerta mayor -->
+    <path d="M18 33V58M46 33V58M8 23.6H18M46 23.6H56M21 33.5L32 21L43 33.5M24.6 46.5L32 32.5L39.4 46.5" fill="none" stroke="#1d6b4f" stroke-width="1" stroke-linejoin="round"/>
+    <!-- rosetón -->
+    <circle cx="32" cy="27" r="1.3" fill="#fff"/>
+    <!-- puertas de ladrillo -->
+    <g fill="#b5523b"><path d="M27 58V45.5A10 10 0 0 1 32.0 36.84A10 10 0 0 1 37 45.5V58Z"/><path d="M20.5 58V49A5.0 5.0 0 0 1 23.0 44.67A5.0 5.0 0 0 1 25.5 49V58Z"/><path d="M38.5 58V49A5.0 5.0 0 0 1 41.0 44.67A5.0 5.0 0 0 1 43.5 49V58Z"/></g>
+    <!-- cruces -->
+    <path d="M13 8V2M11 4H15M51 8V2M49 4H53M32 18V11M30 13.2H34" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
   </g>
-  <!-- cruces -->
-  <g stroke="#1d6b4f" stroke-width="1.6" stroke-linecap="round">
-    <path d="M13 8V2M11 4H15M51 8V2M49 4H53M32 18V11M30 13.2H34"/>
-  </g>
+  <!-- escalinata -->
+  <rect x="9" y="53.5" width="46" height="2" rx="1" fill="#fff"/>
 </svg>
