@@ -240,3 +240,5 @@ venv/
 Thumbs.db
 desktop.ini
 _imagenes/
+_rasters/
+_clima/

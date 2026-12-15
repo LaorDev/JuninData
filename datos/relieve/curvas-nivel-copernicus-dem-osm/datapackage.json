@@ -1,0 +1,125 @@
+{
+  "profile": "data-package",
+  "name": "curvas-nivel-copernicus-dem-osm",
+  "title": "Curvas de nivel cada 20 m",
+  "description": "Curvas de nivel del municipio Junín cada 20 metros de altura, calculadas a partir del modelo de elevación Copernicus DEM GLO-30 (30 m). Cada 100 m la curva es «maestra» y se dibuja más gruesa. Sirven para leer la forma del terreno, ubicar cerros y valles y hacer mapas de base. Son tan precisas como el modelo de 30 m: no sustituyen un levantamiento topográfico, y en bosque denso o en la ciudad la altura puede incluir árboles y edificios.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "relieve",
+  "estado": "publicado",
+  "keywords": [
+    "Junín",
+    "Rubio",
+    "Táchira",
+    "relieve",
+    "curvas de nivel",
+    "altitud",
+    "topografía",
+    "modelo digital de elevación",
+    "Copernicus DEM"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Copernicus DEM GLO-30",
+      "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+    },
+    {
+      "title": "Mosaico descargado (N07 W073)",
+      "path": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_W073_00_DEM/Copernicus_DSM_COG_10_N07_00_W073_00_DEM.tif"
+    },
+    {
+      "title": "Licencia de Copernicus DEM GLO-30",
+      "path": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf"
+    },
+    {
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562), usado para recortar; descargado el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright Relieve: JuninData (2026), produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2011",
+    "fin": "2015"
+  },
+  "resources": [
+    {
+      "name": "curvas-geojson",
+      "path": "junin_curvas_nivel.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "elevacion_m",
+            "type": "integer",
+            "description": "Altura de la curva sobre el nivel del mar, en metros"
+          },
+          {
+            "name": "tipo",
+            "type": "string",
+            "description": "maestra (cada 100 m) o intermedia (cada 20 m)"
+          },
+          {
+            "name": "longitud_m",
+            "type": "number",
+            "description": "Longitud del tramo en metros, calculada en EPSG:2201 (REGVEN / UTM 18N)"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "curvas-gpkg",
+      "path": "junin_curvas_nivel.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "curvas_nivel"
+    }
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "tipo",
+    "categorias": [
+      {
+        "valor": "maestra",
+        "etiqueta": "Curva maestra (cada 100 m)",
+        "color": "#8c510a",
+        "ancho": 0.35
+      },
+      {
+        "valor": "intermedia",
+        "etiqueta": "Curva intermedia (cada 20 m)",
+        "color": "#bf812d",
+        "ancho": 0.15
+      }
+    ]
+  }
+}

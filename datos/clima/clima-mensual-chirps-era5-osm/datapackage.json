@@ -1,0 +1,297 @@
+{
+  "profile": "data-package",
+  "name": "clima-mensual-chirps-era5-osm",
+  "title": "Lluvia y temperatura mensual por parroquia, desde 1981",
+  "description": "Cuánto llueve y qué temperatura hace en el municipio Junín y en cada una de sus cuatro parroquias, mes a mes desde enero de 1981. La lluvia viene de CHIRPS v2.0 (satélite combinado con pluviómetros, celdas de unos 5,5 km) y la temperatura del reanálisis ERA5-Land de Copernicus (unos 9 km), corregida a la elevación media de cada parroquia. Trae una tabla CSV con la serie mensual y un mapa de las parroquias con su clima típico del período 1991-2020: lluvia anual, lluvia de cada mes, mes más lluvioso y más seco, y temperaturas media, máxima y mínima. Sirve para estudiar las temporadas de lluvia, comparar años secos y lluviosos y cruzar la lluvia con deslizamientos o inundaciones. Son estimaciones de modelos regionales, no mediciones de una estación en Junín: no ven aguaceros muy locales.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "clima",
+  "estado": "publicado",
+  "keywords": [
+    "Junín",
+    "Rubio",
+    "Táchira",
+    "clima",
+    "lluvia",
+    "precipitación",
+    "temperatura",
+    "CHIRPS",
+    "ERA5-Land",
+    "serie temporal",
+    "parroquias"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CHIRPS v2.0 mensual, Climate Hazards Center (UC Santa Barbara); dominio público. Funk et al. (2015), Scientific Data 2, 150066",
+      "path": "https://www.chc.ucsb.edu/data/chirps"
+    },
+    {
+      "title": "Mapas mensuales de CHIRPS (COG) usados en la descarga",
+      "path": "https://data.chc.ucsb.edu/products/CHIRPS/v2.0/global_monthly/cogs/"
+    },
+    {
+      "title": "ERA5-Land, Copernicus Climate Change Service (C3S) / ECMWF",
+      "path": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land"
+    },
+    {
+      "title": "Open-Meteo, API histórica (CC BY 4.0), usada para leer ERA5-Land",
+      "path": "https://open-meteo.com/en/docs/historical-weather-api"
+    },
+    {
+      "title": "OpenStreetMap: parroquias del municipio Junín (conjunto limites/parroquias-osm), descargadas el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    },
+    {
+      "title": "Copernicus DEM GLO-30",
+      "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright Lluvia: CHIRPS v2.0, Climate Hazards Center, UC Santa Barbara (Funk et al., 2015). Temperatura: contains modified Copernicus Climate Change Service information 1981-2026 (ERA5-Land), obtenida con Open-Meteo.com (CC BY 4.0). Elevación: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "1981",
+    "fin": "2026"
+  },
+  "resources": [
+    {
+      "name": "clima-parroquias-geojson",
+      "path": "junin_clima_parroquias.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "ubigeo",
+            "type": "string",
+            "description": "Código INE de la parroquia (201400 = municipio completo)"
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "description": "Nombre de la parroquia o del municipio"
+          },
+          {
+            "name": "nivel",
+            "type": "string",
+            "description": "parroquia o municipio"
+          },
+          {
+            "name": "lluvia_anual_mm",
+            "type": "integer",
+            "description": "Lluvia media anual 1991-2020, en milímetros (CHIRPS)"
+          },
+          {
+            "name": "mes_mas_lluvioso",
+            "type": "string",
+            "description": "Mes con más lluvia en promedio (1991-2020)"
+          },
+          {
+            "name": "mes_mas_seco",
+            "type": "string",
+            "description": "Mes con menos lluvia en promedio (1991-2020)"
+          },
+          {
+            "name": "temp_media_c",
+            "type": "number",
+            "description": "Temperatura media 1991-2020, en °C (ERA5-Land a la elevación media)"
+          },
+          {
+            "name": "temp_max_c",
+            "type": "number",
+            "description": "Promedio de las temperaturas máximas diarias 1991-2020, en °C"
+          },
+          {
+            "name": "temp_min_c",
+            "type": "number",
+            "description": "Promedio de las temperaturas mínimas diarias 1991-2020, en °C"
+          },
+          {
+            "name": "elevacion_media_m",
+            "type": "integer",
+            "description": "Elevación media de la zona según el Copernicus DEM, en metros; la temperatura se calcula a esta altura"
+          },
+          {
+            "name": "anio_mas_lluvioso",
+            "type": "integer",
+            "description": "Año completo con más lluvia desde 1981"
+          },
+          {
+            "name": "anio_mas_seco",
+            "type": "integer",
+            "description": "Año completo con menos lluvia desde 1981"
+          },
+          {
+            "name": "lluvia_ene_mm",
+            "type": "integer",
+            "description": "Lluvia media de enero 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_feb_mm",
+            "type": "integer",
+            "description": "Lluvia media de febrero 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_mar_mm",
+            "type": "integer",
+            "description": "Lluvia media de marzo 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_abr_mm",
+            "type": "integer",
+            "description": "Lluvia media de abril 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_may_mm",
+            "type": "integer",
+            "description": "Lluvia media de mayo 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_jun_mm",
+            "type": "integer",
+            "description": "Lluvia media de junio 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_jul_mm",
+            "type": "integer",
+            "description": "Lluvia media de julio 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_ago_mm",
+            "type": "integer",
+            "description": "Lluvia media de agosto 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_sep_mm",
+            "type": "integer",
+            "description": "Lluvia media de septiembre 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_oct_mm",
+            "type": "integer",
+            "description": "Lluvia media de octubre 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_nov_mm",
+            "type": "integer",
+            "description": "Lluvia media de noviembre 1991-2020, en milímetros"
+          },
+          {
+            "name": "lluvia_dic_mm",
+            "type": "integer",
+            "description": "Lluvia media de diciembre 1991-2020, en milímetros"
+          },
+          {
+            "name": "periodo",
+            "type": "string",
+            "description": "Período de referencia del resumen"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "clima-parroquias-gpkg",
+      "path": "junin_clima_parroquias.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "clima_parroquias"
+    },
+    {
+      "name": "clima-mensual-csv",
+      "path": "junin_clima_mensual.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "zona",
+            "type": "string",
+            "description": "Parroquia o municipio"
+          },
+          {
+            "name": "ubigeo",
+            "type": "string",
+            "description": "Código INE (201400 = municipio completo)"
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año"
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes (1 a 12)"
+          },
+          {
+            "name": "lluvia_mm",
+            "type": "number",
+            "description": "Lluvia del mes en milímetros (CHIRPS v2.0, promedio de la zona); vacío si aún no se publica"
+          },
+          {
+            "name": "temp_media_c",
+            "type": "number",
+            "description": "Temperatura media del mes en °C (ERA5-Land); vacío si el mes no está completo"
+          },
+          {
+            "name": "temp_max_c",
+            "type": "number",
+            "description": "Promedio de las máximas diarias del mes en °C"
+          },
+          {
+            "name": "temp_min_c",
+            "type": "number",
+            "description": "Promedio de las mínimas diarias del mes en °C"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    }
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "nivel",
+    "relleno": 0.2,
+    "categorias": [
+      {
+        "valor": "parroquia",
+        "etiqueta": "Parroquia (pulsa para ver su clima)",
+        "color": "#2c7fb8",
+        "ancho": 0.4
+      },
+      {
+        "valor": "municipio",
+        "etiqueta": "Municipio completo",
+        "color": "#253494",
+        "ancho": 0.8
+      }
+    ]
+  }
+}

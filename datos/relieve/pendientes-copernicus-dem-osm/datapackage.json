@@ -1,0 +1,172 @@
+{
+  "profile": "data-package",
+  "name": "pendientes-copernicus-dem-osm",
+  "title": "Pendiente y orientación del terreno",
+  "description": "Qué tan inclinado es el terreno del municipio Junín, calculado a partir del modelo de elevación Copernicus DEM GLO-30 (30 m). La capa de polígonos agrupa el territorio en cinco clases de pendiente, de plana a escarpada; además se publican tres rásters GeoTIFF: elevación, pendiente en grados y orientación de las laderas (hacia dónde miran). La pendiente es la base para estudiar el riesgo de deslizamientos, junto con la lluvia, el tipo de suelo y la cobertura vegetal. Es un cálculo a 30 m: muestra las tendencias del terreno, no un talud o una ladera concreta, y no es por sí sola un mapa de amenaza.",
+  "version": "1.0.0",
+  "created": "2026-12-14",
+  "descargado": "2026-12-14",
+  "tema": "relieve",
+  "estado": "publicado",
+  "keywords": [
+    "Junín",
+    "Rubio",
+    "Táchira",
+    "relieve",
+    "pendiente",
+    "orientación",
+    "elevación",
+    "deslizamientos",
+    "modelo digital de elevación",
+    "Copernicus DEM"
+  ],
+  "licenses": [
+    {
+      "name": "ODbL-1.0",
+      "title": "Open Database License 1.0",
+      "path": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Copernicus DEM GLO-30",
+      "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+    },
+    {
+      "title": "Mosaico descargado (N07 W073)",
+      "path": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_W073_00_DEM/Copernicus_DSM_COG_10_N07_00_W073_00_DEM.tif"
+    },
+    {
+      "title": "Licencia de Copernicus DEM GLO-30",
+      "path": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf"
+    },
+    {
+      "title": "OpenStreetMap: límite del municipio Junín (relación 3324562), usado para recortar; descargado el 2026-12-12",
+      "path": "https://www.openstreetmap.org/relation/3324562"
+    }
+  ],
+  "atribucion": "© colaboradores de OpenStreetMap, ODbL 1.0. https://www.openstreetmap.org/copyright Relieve: JuninData (2026), produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "contributors": [
+    {
+      "title": "Alejo",
+      "role": "maintainer"
+    }
+  ],
+  "espacial": {
+    "crs": "EPSG:4326",
+    "crs_medicion": "EPSG:2201"
+  },
+  "temporal": {
+    "inicio": "2011",
+    "fin": "2015"
+  },
+  "resources": [
+    {
+      "name": "pendientes-geojson",
+      "path": "junin_pendientes.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "clase",
+            "type": "integer",
+            "description": "Clase de pendiente: 1 plana a suave, 2 moderada, 3 fuerte, 4 muy fuerte, 5 escarpada"
+          },
+          {
+            "name": "rango",
+            "type": "string",
+            "description": "Nombre de la clase y su rango en grados"
+          },
+          {
+            "name": "pendiente_media_grados",
+            "type": "number",
+            "description": "Pendiente media dentro del polígono, en grados"
+          },
+          {
+            "name": "area_ha",
+            "type": "number",
+            "description": "Área del polígono en hectáreas, calculada en EPSG:2201"
+          },
+          {
+            "name": "fuente",
+            "type": "string",
+            "description": "Origen del dato"
+          },
+          {
+            "name": "licencia",
+            "type": "string",
+            "description": "Licencia del dato"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pendientes-gpkg",
+      "path": "junin_pendientes.gpkg",
+      "format": "gpkg",
+      "mediatype": "application/geopackage+sqlite3",
+      "capa": "pendientes"
+    },
+    {
+      "name": "elevacion-tif",
+      "path": "junin_elevacion_m.tif",
+      "format": "tif",
+      "mediatype": "image/tiff; application=geotiff",
+      "description": "Elevación sobre el nivel del mar en metros (entero). Grilla de 1 segundo de arco (unos 30 m) en EPSG:4326."
+    },
+    {
+      "name": "pendiente-tif",
+      "path": "junin_pendiente_grados.tif",
+      "format": "tif",
+      "mediatype": "image/tiff; application=geotiff",
+      "description": "Pendiente en grados (0 = plano, 90 = vertical), con un decimal. Grilla de unos 30 m en EPSG:4326."
+    },
+    {
+      "name": "orientacion-tif",
+      "path": "junin_orientacion_grados.tif",
+      "format": "tif",
+      "mediatype": "image/tiff; application=geotiff",
+      "description": "Orientación de la ladera en grados desde el norte, en sentido horario (0 = norte, 90 = este, 180 = sur, 270 = oeste); -1 en terreno casi plano (menos de 2°). Grilla de unos 30 m en EPSG:4326."
+    }
+  ],
+  "estilo": {
+    "tipo": "categorias",
+    "campo": "clase",
+    "relleno": 0.55,
+    "ancho": 0,
+    "categorias": [
+      {
+        "valor": 1,
+        "etiqueta": "Plana a suave (0-5°)",
+        "color": "#1a9850",
+        "ancho": 0
+      },
+      {
+        "valor": 2,
+        "etiqueta": "Moderada (5-15°)",
+        "color": "#a6d96a",
+        "ancho": 0
+      },
+      {
+        "valor": 3,
+        "etiqueta": "Fuerte (15-25°)",
+        "color": "#fee08b",
+        "ancho": 0
+      },
+      {
+        "valor": 4,
+        "etiqueta": "Muy fuerte (25-35°)",
+        "color": "#f46d43",
+        "ancho": 0
+      },
+      {
+        "valor": 5,
+        "etiqueta": "Escarpada (más de 35°)",
+        "color": "#a50026",
+        "ancho": 0
+      }
+    ]
+  }
+}
