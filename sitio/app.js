@@ -1,8 +1,9 @@
 // Catálogo de datos del municipio Junín: lista de capas + mapa de vista previa.
 const COLORES = ["#1d6b4f", "#b5462f", "#2f5fb5", "#8a5a00", "#6b2f8a"];
 const AVISO_INICIAL = "Pulsa «Ver en el mapa» en cualquier tema de la lista.";
-// "pedido" numera cada carga: si llega tarde una capa que ya no se quiere ver, se descarta.
-const estado = { catalogo: null, capa: null, activo: null, pedido: 0 };
+// "capas" guarda lo que está en el mapa: número del conjunto -> { capa, estilo, features, tipo }.
+// "turno" cambia al empezar de nuevo (ver solo una capa o limpiar): lo que llegue de un turno viejo se descarta.
+const estado = { catalogo: null, capas: new Map(), cargando: new Set(), ultimo: null, turno: 0 };
 const $ = (id) => document.getElementById(id);
 const esCelular = () => window.matchMedia("(max-width: 860px)").matches;
 
@@ -75,7 +76,8 @@ function tarjeta(c, i) {
       <p>${esc(resumenDe(c))}</p>
       ${aviso(c)}
       <div class="acciones">
-        ${geojson ? `<button type="button" class="boton principal-b" data-ver="${i}">Ver en el mapa</button>` : ""}
+        ${geojson ? `<button type="button" class="boton principal-b" data-ver="${i}">Ver en el mapa</button>
+        <button type="button" class="boton" data-capa="${i}">Añadir al mapa</button>` : ""}
         <button type="button" class="boton" data-ficha="${i}">Más información</button>
       </div>
       ${c.descargas.length ? `<details><summary>Descargar</summary><ul class="descargas">${c.descargas.map(descarga).join("")}</ul></details>` : ""}
@@ -114,9 +116,19 @@ function pintar() {
   marcarActivo();
 }
 
+// Resalta las tarjetas que están en el mapa y pone en sus botones la acción que corresponde.
 function marcarActivo() {
-  const id = estado.catalogo.conjuntos[estado.activo]?.id;
-  document.querySelectorAll(".conjunto").forEach((e) => e.classList.toggle("activo", e.id === id));
+  document.querySelectorAll("[data-capa]").forEach((boton) => {
+    const i = Number(boton.dataset.capa);
+    const puesta = estado.capas.has(i);
+    const tarjeta = boton.closest(".conjunto");
+    const ver = tarjeta.querySelector("[data-ver]");
+    tarjeta.classList.toggle("activo", puesta);
+    boton.textContent = puesta ? "Quitar del mapa" : "Añadir al mapa";
+    boton.hidden = !puesta && !estado.capas.size; // sin nada en el mapa basta con «Ver en el mapa»
+    ver.textContent = puesta ? "Ver solo esta" : "Ver en el mapa";
+    ver.hidden = puesta && estado.capas.size === 1;
+  });
 }
 
 // ---- Ficha: la información de la capa, sin salir del sitio ----
@@ -169,24 +181,40 @@ function simbolo(estilo, props) {
   };
 }
 
-// Muestra de la leyenda: un cuadro para zonas y un trazo (con su grosor y guiones) para líneas.
-function muestra(estilo, k, esLinea) {
-  if (!esLinea) return `<i style="background:${esc(k.color)}"></i>`;
+// Muestra de la leyenda: un cuadro para zonas, un círculo para puntos y un trazo para líneas.
+function muestra(estilo, k, tipo) {
+  if (tipo !== "línea") return `<i class="${tipo === "punto" ? "circulo" : ""}" style="background:${estilo.relleno === 0 ? "none" : esc(k.color)};border-color:${esc(k.color)}"></i>`;
   const s = simbolo({ ...estilo, tipo: "simple", ...k }, {});
   return `<i class="trazo" style="border-top:${Math.max(2, s.weight)}px ${s.dashArray ? "dashed" : "solid"} ${esc(k.color)}"></i>`;
 }
 
-function ponerLeyenda(estilo, features) {
-  let filas = "";
-  if (estilo?.tipo === "categorias") {
+function filasLeyenda({ estilo, features }) {
+  let clases = [{ ...estilo, etiqueta: "" }];
+  if (estilo.tipo === "categorias") {
     const presentes = new Set(features.map((f) => String((f.properties || {})[estilo.campo])));
-    const esLinea = /Line/.test(features[0]?.geometry?.type);
-    filas = estilo.categorias.filter((k) => presentes.has(String(k.valor))).map((k) =>
-      `<span class="leyenda-item">${muestra(estilo, k, esLinea)}${esc(k.etiqueta)}</span>`).join("");
+    clases = estilo.categorias.filter((k) => presentes.has(String(k.valor)));
   }
-  $("leyenda-filas").innerHTML = filas;
-  $("leyenda").hidden = !filas;
-  $("leyenda").open = !esCelular();
+  return clases;
+}
+
+// Panel sobre el mapa: qué capas hay, sus colores, su transparencia y cómo quitarlas.
+function pintarPanel() {
+  const varias = estado.capas.size > 1;
+  $("leyenda-filas").innerHTML = [...estado.capas].map(([i, x]) => {
+    const c = estado.catalogo.conjuntos[i];
+    const clases = filasLeyenda(x);
+    const simple = x.estilo.tipo !== "categorias";
+    return `<section class="leyenda-capa">
+      <p class="leyenda-titulo">${simple ? muestra(x.estilo, clases[0], x.tipo) : ""}<strong>${esc(c.titulo)}</strong>
+        ${varias ? `<button type="button" class="quitar" data-quitar="${i}" aria-label="Quitar ${esc(c.titulo)}">Quitar</button>` : ""}</p>
+      ${simple ? "" : clases.map((k) => `<span class="leyenda-item">${muestra(x.estilo, k, x.tipo)}${esc(k.etiqueta)}</span>`).join("")}
+      ${varias ? `<label class="transparencia">Transparencia
+        <input type="range" min="0" max="90" step="10" value="${x.transparencia}" data-transparencia="${i}"></label>` : ""}
+    </section>`;
+  }).join("");
+  $("leyenda-resumen").textContent = varias ? `Capas en el mapa (${estado.capas.size})` : "Colores del mapa";
+  if ($("leyenda").hidden) $("leyenda").open = !esCelular(); // después se respeta si la persona la abrió o cerró
+  $("leyenda").hidden = !estado.capas.size;
 }
 
 // Nombre legible y unidad de cada columna. Las que no estén aquí se muestran con su nombre sin guiones bajos.
@@ -239,52 +267,153 @@ function popup(props) {
   return `<table>${filas}</table>`;
 }
 
-function quitarCapa() {
-  if (estado.capa) mapa.removeLayer(estado.capa);
-  estado.capa = null;
-  estado.activo = null;
-  ponerLeyenda(null, []);
+// Cada conjunto va en su propio panel de Leaflet: así se ordena y se hace transparente por separado.
+// De abajo hacia arriba: zonas rellenas, edificaciones, contornos, líneas y puntos.
+function panelDe(i, estilo, tipo) {
+  const nombre = `conjunto-${i}`;
+  const panel = mapa.getPane(nombre) || mapa.createPane(nombre);
+  const nivel = tipo === "punto" ? 4 : tipo === "línea" ? 3 : (estilo.relleno ?? 0.12) < 0.3 ? 2 : estilo.tipo === "simple" ? 1 : 0;
+  panel.style.zIndex = 410 + nivel;
+  panel.style.opacity = 1;
+  return nombre;
 }
 
-async function ver(i, desplazar = true) {
+function ponerTransparencia(i, valor) {
+  estado.capas.get(i).transparencia = valor;
+  mapa.getPane(`conjunto-${i}`).style.opacity = 1 - valor / 100;
+}
+
+// Recuerda a qué dato pertenece cada zona dibujada, para saber qué hay donde se toca.
+const zonas = new WeakMap();
+function registrar(capa, i, props) {
+  if (capa.eachLayer) capa.eachLayer((x) => registrar(x, i, props));
+  else if (capa.getElement?.()) zonas.set(capa.getElement(), { i, props });
+}
+
+// Distancia en píxeles entre el toque y un punto, una línea o un grupo de ellos.
+function distancia(capa, toque) {
+  if (capa.eachLayer) return Math.min(...capa.getLayers().map((x) => distancia(x, toque)));
+  if (capa.getLatLng) return mapa.latLngToLayerPoint(capa.getLatLng()).distanceTo(toque);
+  return capa.closestLayerPoint(toque)?.distance ?? Infinity;
+}
+
+// Al tocar el mapa junta los datos de todas las capas en ese lugar, también las que quedan debajo.
+// En líneas y puntos toma el más cercano, porque son finos para el dedo; en zonas, solo la que está justo ahí.
+const MARGEN_PX = 12;
+function consultar(e) {
+  const halladas = new Map();
+  for (const el of document.elementsFromPoint(e.originalEvent.clientX, e.originalEvent.clientY)) {
+    const z = zonas.get(el);
+    if (z && !halladas.has(z.i)) halladas.set(z.i, z.props);
+  }
+  for (const [i, x] of estado.capas) {
+    if (x.tipo === "zona") continue;
+    let minima = MARGEN_PX;
+    x.capa.eachLayer((figura) => {
+      const d = distancia(figura, e.layerPoint);
+      if (d <= minima) {
+        minima = d;
+        halladas.set(i, figura.feature.properties || {});
+      }
+    });
+  }
+  if (!halladas.size) return;
+  const varias = estado.capas.size > 1;
+  const html = [...estado.capas.keys()].filter((i) => halladas.has(i)).map((i) =>
+    (varias ? `<h3>${esc(estado.catalogo.conjuntos[i].titulo)}</h3>` : "") + popup(halladas.get(i))).join("");
+  // La ventana no debe quedar debajo de la leyenda ni de los botones de zoom.
+  if (esCelular()) $("leyenda").open = false;
+  const libre = $("leyenda").open ? $("leyenda").offsetWidth + 25 : 50;
+  L.popup({ maxWidth: Math.min(300, mapa.getSize().x - 110), maxHeight: 260, autoPanPaddingTopLeft: [libre, 10], autoPanPaddingBottomRight: [10, 10] })
+    .setLatLng(e.latlng).setContent(html).openOn(mapa);
+}
+
+function sacar(i) {
+  const x = estado.capas.get(i);
+  if (x) mapa.removeLayer(x.capa);
+  estado.capas.delete(i);
+}
+
+// Pone al día la nota, el panel y las tarjetas con lo que hay en el mapa.
+function actualizarMapa() {
+  const puestas = [...estado.capas.keys()];
+  let nota = AVISO_INICIAL;
+  if (estado.cargando.size) nota = "Cargando…";
+  else if (puestas.length > 1) nota = `<strong>${puestas.length} capas en el mapa.</strong> Toca un lugar para comparar sus datos.`;
+  else if (puestas.length) {
+    const { tipo } = estado.capas.get(puestas[0]);
+    nota = `<strong>${esc(estado.catalogo.conjuntos[puestas[0]].titulo)}.</strong> Toca ${tipo === "punto" ? "un punto" : `una ${tipo}`} para saber qué hay.`;
+  }
+  $("mapa-nota").innerHTML = nota;
+  pintarPanel();
+  marcarActivo();
+}
+
+async function cargar(i, { solo, desplazar = true }) {
+  if (solo) {
+    estado.turno++;
+    estado.cargando.clear();
+  } else if (estado.cargando.has(i)) return;
+  const turno = estado.turno;
   const c = estado.catalogo.conjuntos[i];
-  const d = c.descargas.find((x) => x.formato === "GEOJSON");
-  const pedido = ++estado.pedido;
+  estado.ultimo = i;
+  estado.cargando.add(i);
   $("mapa-nota").textContent = "Cargando…";
   // En celular el mapa queda fuera de la vista: hay que llevar a la persona hasta él.
   if (desplazar && esCelular()) $("zona-mapa").scrollIntoView({ behavior: "smooth", block: "start" });
   try {
-    const respuesta = await fetch(d.ruta);
-    if (!respuesta.ok) throw new Error(respuesta.status);
-    const datos = await respuesta.json();
-    if (pedido !== estado.pedido) return;
-    quitarCapa();
-    const estilo = c.estilo || { tipo: "simple", color: COLORES[i % COLORES.length], ancho: 0.5, relleno: 0.12 };
-    estado.capa = L.geoJSON(datos, {
-      style: (f) => simbolo(estilo, f.properties || {}),
-      pointToLayer: (f, latlng) => {
-        const s = simbolo(estilo, f.properties || {});
-        return L.circleMarker(latlng, { radius: 6, color: "#ffffff", fillColor: s.fillColor, fillOpacity: 0.9, weight: 1 });
-      },
-      onEachFeature: (f, capa) => capa.bindPopup(() => popup(f.properties || {}), { maxWidth: 300, maxHeight: 240 }),
-    }).addTo(mapa);
-    mapa.fitBounds(estado.capa.getBounds(), { padding: [30, 30], maxZoom: 15 });
-    estado.activo = i;
-    const tipo = datos.features[0]?.geometry?.type || "";
-    const que = /Point/.test(tipo) ? "un punto" : /Line/.test(tipo) ? "una línea" : "una zona";
-    $("mapa-nota").innerHTML = `<strong>${esc(c.titulo)}.</strong> Toca ${que} para saber qué hay.`;
-    ponerLeyenda(estilo, datos.features);
-    marcarActivo();
+    if (!estado.capas.has(i)) {
+      const respuesta = await fetch(c.descargas.find((x) => x.formato === "GEOJSON").ruta);
+      if (!respuesta.ok) throw new Error(respuesta.status);
+      const datos = await respuesta.json();
+      if (turno !== estado.turno) return;
+      const estilo = c.estilo || { tipo: "simple", color: COLORES[i % COLORES.length], ancho: 0.5, relleno: 0.12 };
+      const geometria = datos.features[0]?.geometry?.type || "";
+      const tipo = /Point/.test(geometria) ? "punto" : /Line/.test(geometria) ? "línea" : "zona";
+      const pane = panelDe(i, estilo, tipo);
+      const capa = L.geoJSON(datos, {
+        pane,
+        // Los puntos ya traen su estilo; si se devolviera otro aquí, lo reemplazaría.
+        style: (f) => (tipo === "punto" ? {} : simbolo(estilo, f.properties || {})),
+        pointToLayer: (f, latlng) => {
+          const s = simbolo(estilo, f.properties || {});
+          return L.circleMarker(latlng, { pane, radius: 6, color: "#ffffff", fillColor: s.fillColor, fillOpacity: 0.9, weight: 1 });
+        },
+      }).addTo(mapa);
+      if (tipo === "zona") capa.eachLayer((x) => registrar(x, i, x.feature.properties || {}));
+      estado.capas.set(i, { capa, estilo, tipo, features: datos.features, transparencia: 0 });
+    }
+    if (solo) {
+      [...estado.capas.keys()].filter((k) => k !== i).forEach(sacar);
+      ponerTransparencia(i, 0);
+      mapa.fitBounds(estado.capas.get(i).capa.getBounds(), { padding: [30, 30], maxZoom: 15 });
+    }
+    mapa.closePopup();
+    estado.cargando.delete(i);
+    actualizarMapa();
   } catch (e) {
-    if (pedido === estado.pedido) $("mapa-nota").textContent = "No se pudo cargar el mapa. Revisa tu conexión e inténtalo de nuevo.";
+    if (turno !== estado.turno) return;
+    estado.cargando.delete(i);
+    actualizarMapa();
+    $("mapa-nota").textContent = `No se pudo cargar «${c.titulo}». Revisa tu conexión e inténtalo de nuevo.`;
   }
 }
 
+const verSolo = (i, desplazar = true) => cargar(i, { solo: true, desplazar });
+const alternar = (i) => (estado.capas.has(i) ? quitar(i) : cargar(i, { solo: false }));
+
+function quitar(i) {
+  sacar(i);
+  mapa.closePopup();
+  actualizarMapa();
+}
+
 function limpiarMapa() {
-  estado.pedido++; // descarta una carga que todavía esté en camino
-  quitarCapa();
-  marcarActivo();
-  $("mapa-nota").textContent = AVISO_INICIAL;
+  estado.turno++; // descarta las cargas que todavía estén en camino
+  estado.cargando.clear();
+  [...estado.capas.keys()].forEach(sacar);
+  mapa.closePopup();
+  actualizarMapa();
 }
 
 function verTodo() {
@@ -295,7 +424,7 @@ function verTodo() {
 }
 
 function volverALista() {
-  (document.querySelector(".conjunto.activo") || $("lista")).scrollIntoView({ behavior: "smooth", block: "start" });
+  ($(estado.catalogo.conjuntos[estado.ultimo]?.id) || $("lista")).scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 async function iniciar() {
@@ -313,7 +442,9 @@ async function iniciar() {
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.ver) ver(Number(b.dataset.ver));
+    if (b.dataset.ver) verSolo(Number(b.dataset.ver));
+    else if (b.dataset.capa) alternar(Number(b.dataset.capa));
+    else if (b.dataset.quitar) quitar(Number(b.dataset.quitar));
     else if (b.dataset.ficha) abrirFicha(Number(b.dataset.ficha));
     else if (b.dataset.copiar) copiarCita(b);
     else if (b.dataset.tema != null) {
@@ -322,12 +453,16 @@ async function iniciar() {
       pintar();
     }
   });
+  $("leyenda-filas").addEventListener("input", (e) => {
+    if (e.target.dataset.transparencia) ponerTransparencia(Number(e.target.dataset.transparencia), Number(e.target.value));
+  });
+  mapa.on("click", consultar);
   $("btn-volver").addEventListener("click", volverALista);
   $("btn-todo").addEventListener("click", verTodo);
   $("btn-limpiar").addEventListener("click", limpiarMapa);
   pintar();
   const inicial = estado.catalogo.conjuntos.findIndex((c) => c.tema === "limites" && c.estado === "publicado");
-  if (inicial >= 0) ver(inicial, false);
+  if (inicial >= 0) verSolo(inicial, false);
   else limpiarMapa();
 }
 
