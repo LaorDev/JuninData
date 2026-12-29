@@ -16,7 +16,8 @@ Formato del campo "estilo":
     {"tipo": "categorias", "campo": "codigo",
      "categorias": [{"valor": 10, "etiqueta": "Bosque", "color": "#006400", "ancho": 0.4}, ...]}
 Opcionales: "relleno" (opacidad del relleno de 0 a 1), "borde" (color del borde),
-"guiones" (true para línea discontinua). "ancho" va en milímetros.
+"guiones" (true para línea discontinua; también vale dentro de una categoría).
+"ancho" va en milímetros.
 """
 import sqlite3
 from xml.sax.saxutils import quoteattr
@@ -71,7 +72,8 @@ def qml(estilo, geometria):
         for i, c in enumerate(estilo["categorias"]):
             categorias.append(f'<category symbol="{i}" value={quoteattr(str(c["valor"]))} '
                               f'label={quoteattr(c["etiqueta"])} render="true"/>')
-            simbolos.append(simbolo(i, geometria, c["color"], c.get("ancho", estilo.get("ancho", 0.3)), estilo))
+            simbolos.append(simbolo(i, geometria, c["color"], c.get("ancho", estilo.get("ancho", 0.3)),
+                                    {**estilo, "guiones": c.get("guiones", estilo.get("guiones"))}))
         render = (f'<renderer-v2 type="categorizedSymbol" attr={quoteattr(estilo["campo"])} symbollevels="0" '
                   f'enableorderby="0" forceraster="0"><categories>{"".join(categorias)}</categories>'
                   f'<symbols>{"".join(simbolos)}</symbols></renderer-v2>')

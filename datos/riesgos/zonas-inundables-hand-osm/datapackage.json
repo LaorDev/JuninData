@@ -3,6 +3,8 @@
   "name": "zonas-inundables-hand-osm",
   "title": "Zonas inundables aproximadas (estimación con HAND)",
   "description": "ESTIMACIÓN, NO ES UN MAPA OFICIAL DE RIESGO. Zonas del municipio Junín que quedan pocos metros por encima del río al que drenan y que, por eso, podrían inundarse en una crecida. Se calculan con el índice HAND (altura sobre el drenaje más cercano) a partir del modelo de elevación Copernicus DEM GLO-30 y los ríos de OpenStreetMap, en tres niveles: alta (0 a 2 m sobre el río), media (2 a 5 m) y baja (5 a 10 m). Cada zona indica el río más cercano y cuántas edificaciones tiene. No considera caudales, lluvias, puentes, muros ni canalizaciones, y el modelo de 30 m no ve los detalles del cauce dentro de la ciudad. Sirve para orientar estudios, priorizar visitas de campo y como punto de partida para un futuro sistema de alerta temprana; no debe usarse para decidir sobre una vivienda concreta sin un estudio hidráulico.",
+  "resumen": "Zonas cercanas a los ríos que podrían inundarse en una crecida.",
+  "advertencia": "Es una estimación, no un mapa oficial de riesgo. No la uses para decidir sobre una vivienda concreta sin un estudio hidráulico.",
   "version": "1.0.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",
@@ -138,6 +140,7 @@
     },
     {
       "name": "hand-tif",
+      "title": "Altura sobre el río",
       "path": "junin_hand_m.tif",
       "format": "tif",
       "mediatype": "image/tiff; application=geotiff",

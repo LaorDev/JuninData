@@ -3,6 +3,8 @@
   "name": "clima-mensual-chirps-era5-osm",
   "title": "Lluvia y temperatura mensual por parroquia, desde 1981",
   "description": "Cuánto llueve y qué temperatura hace en el municipio Junín y en cada una de sus cuatro parroquias, mes a mes desde enero de 1981. La lluvia viene de CHIRPS v2.0 (satélite combinado con pluviómetros, celdas de unos 5,5 km) y la temperatura del reanálisis ERA5-Land de Copernicus (unos 9 km), corregida a la elevación media de cada parroquia. Trae una tabla CSV con la serie mensual y un mapa de las parroquias con su clima típico del período 1991-2020: lluvia anual, lluvia de cada mes, mes más lluvioso y más seco, y temperaturas media, máxima y mínima. Sirve para estudiar las temporadas de lluvia, comparar años secos y lluviosos y cruzar la lluvia con deslizamientos o inundaciones. Son estimaciones de modelos regionales, no mediciones de una estación en Junín: no ven aguaceros muy locales.",
+  "resumen": "Cuánto llueve y qué temperatura hace en Junín, mes a mes desde 1981.",
+  "advertencia": "Son estimaciones, no mediciones tomadas en Junín.",
   "version": "1.0.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",

@@ -3,6 +3,8 @@
   "name": "pendientes-copernicus-dem-osm",
   "title": "Pendiente y orientación del terreno",
   "description": "Qué tan inclinado es el terreno del municipio Junín, calculado a partir del modelo de elevación Copernicus DEM GLO-30 (30 m). La capa de polígonos agrupa el territorio en cinco clases de pendiente, de plana a escarpada; además se publican tres rásters GeoTIFF: elevación, pendiente en grados y orientación de las laderas (hacia dónde miran). La pendiente es la base para estudiar el riesgo de deslizamientos, junto con la lluvia, el tipo de suelo y la cobertura vegetal. Es un cálculo a 30 m: muestra las tendencias del terreno, no un talud o una ladera concreta, y no es por sí sola un mapa de amenaza.",
+  "resumen": "Qué tan inclinado es el terreno en cada parte de Junín.",
+  "advertencia": "No es un mapa de riesgo ni muestra una ladera concreta.",
   "version": "1.0.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",
@@ -111,6 +113,7 @@
     },
     {
       "name": "elevacion-tif",
+      "title": "Elevación",
       "path": "junin_elevacion_m.tif",
       "format": "tif",
       "mediatype": "image/tiff; application=geotiff",
@@ -118,6 +121,7 @@
     },
     {
       "name": "pendiente-tif",
+      "title": "Pendiente",
       "path": "junin_pendiente_grados.tif",
       "format": "tif",
       "mediatype": "image/tiff; application=geotiff",
@@ -125,6 +129,7 @@
     },
     {
       "name": "orientacion-tif",
+      "title": "Orientación de las laderas",
       "path": "junin_orientacion_grados.tif",
       "format": "tif",
       "mediatype": "image/tiff; application=geotiff",

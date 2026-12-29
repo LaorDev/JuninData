@@ -3,6 +3,8 @@
   "name": "vias-osm",
   "title": "Vías de Junín (OpenStreetMap)",
   "description": "Calles, carreteras, caminos rurales y senderos del municipio Junín, con su nombre cuando lo tienen, dibujados por la comunidad de OpenStreetMap. Cada vía está clasificada en categorías fáciles de entender (troncal, principal, secundaria, terciaria, calle, camino rural, sendero, etc.) e incluye, cuando se conoce, el tipo de superficie y si es de un solo sentido. Sirve para estudiar cómo se conecta el municipio, calcular distancias o planificar rutas. Algunas vías, sobre todo caminos rurales, pueden faltar o estar desactualizadas; si conoces una, puedes corregirla en OpenStreetMap.",
+  "resumen": "Calles, carreteras, caminos y senderos de Junín.",
+  "advertencia": "Algunas vías, sobre todo caminos rurales, pueden faltar o estar desactualizadas.",
   "version": "1.0.0",
   "created": "2026-12-14",
   "tema": "vialidad",
@@ -150,7 +152,7 @@
       {
         "valor": "terciaria",
         "etiqueta": "Terciaria",
-        "color": "#d4ac0d",
+        "color": "#2471a3",
         "ancho": 0.6
       },
       {
@@ -181,13 +183,15 @@
         "valor": "peatonal",
         "etiqueta": "Peatonal",
         "color": "#9b59b6",
-        "ancho": 0.25
+        "ancho": 0.25,
+        "guiones": true
       },
       {
         "valor": "escaleras",
         "etiqueta": "Escaleras",
-        "color": "#9b59b6",
-        "ancho": 0.25
+        "color": "#e0218a",
+        "ancho": 0.4,
+        "guiones": true
       },
       {
         "valor": "ciclovía",

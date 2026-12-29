@@ -3,6 +3,8 @@
   "name": "parroquias-osm",
   "title": "Parroquias del municipio Junín (OpenStreetMap)",
   "description": "Las cuatro parroquias del municipio Junín (Rubio, La Petrólea, Quinimarí y Bramón) junto con el contorno del municipio, dibujadas en OpenStreetMap a partir de información del Instituto Nacional de Estadística (INE) y del Instituto Geográfico de Venezuela Simón Bolívar (IGVSB). Permite saber en qué parroquia queda un lugar y comparar datos entre parroquias. Sirve como referencia de consulta; no sustituye a los límites legales oficiales.",
+  "resumen": "Las cuatro parroquias de Junín: Rubio, La Petrólea, Quinimarí y Bramón.",
+  "advertencia": "Es una referencia: no sustituye a los límites legales oficiales.",
   "version": "1.0.0",
   "created": "2026-12-12",
   "tema": "limites",
