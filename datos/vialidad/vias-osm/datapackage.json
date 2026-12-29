@@ -152,7 +152,7 @@
       {
         "valor": "terciaria",
         "etiqueta": "Terciaria",
-        "color": "#d4ac0d",
+        "color": "#2471a3",
         "ancho": 0.6
       },
       {
@@ -183,13 +183,15 @@
         "valor": "peatonal",
         "etiqueta": "Peatonal",
         "color": "#9b59b6",
-        "ancho": 0.25
+        "ancho": 0.25,
+        "guiones": true
       },
       {
         "valor": "escaleras",
         "etiqueta": "Escaleras",
-        "color": "#9b59b6",
-        "ancho": 0.25
+        "color": "#e0218a",
+        "ancho": 0.4,
+        "guiones": true
       },
       {
         "valor": "ciclovía",
