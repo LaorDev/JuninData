@@ -3,6 +3,8 @@
   "name": "cobertura-worldcover-2021-osm",
   "title": "Cobertura del suelo de Junín en 2021 (bosques, pastos y zonas construidas)",
   "description": "Mapa de lo que cubre el suelo del municipio Junín en 2021: bosques, pastos, zonas construidas, cultivos y otras clases, cada una con un color distinto. Proviene del mapa mundial ESA WorldCover de la Agencia Espacial Europea, elaborado con inteligencia artificial a partir de imágenes de satélite con un detalle de 10 metros. En Junín, el 65 % del territorio es bosque, el 31 % pastos y el 3 % zona construida. Sirve para ver de un vistazo cómo se ocupa el territorio; los cultivos bajo sombra, como el café, suelen aparecer como bosque.",
+  "resumen": "Dónde hay bosques, pastos, cultivos y zonas construidas en Junín.",
+  "advertencia": "Los cultivos bajo sombra, como el café, suelen aparecer como bosque.",
   "version": "1.1.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",

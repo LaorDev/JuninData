@@ -3,6 +3,8 @@
   "name": "curvas-nivel-copernicus-dem-osm",
   "title": "Curvas de nivel cada 20 m",
   "description": "Curvas de nivel del municipio Junín cada 20 metros de altura, calculadas a partir del modelo de elevación Copernicus DEM GLO-30 (30 m). Cada 100 m la curva es «maestra» y se dibuja más gruesa. Sirven para leer la forma del terreno, ubicar cerros y valles y hacer mapas de base. Son tan precisas como el modelo de 30 m: no sustituyen un levantamiento topográfico, y en bosque denso o en la ciudad la altura puede incluir árboles y edificios.",
+  "resumen": "La altura y la forma del terreno, con una línea cada 20 metros de altura.",
+  "advertencia": "No sustituye un levantamiento topográfico.",
   "version": "1.0.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",

@@ -3,6 +3,8 @@
   "name": "municipio-osm",
   "title": "Límite del municipio Junín (OpenStreetMap)",
   "description": "Contorno del municipio Junín (estado Táchira) tal como está dibujado en OpenStreetMap, el mapa libre que construye la comunidad. Abarca unos 308 km² y comprende las parroquias Rubio, La Petrólea, Quinimarí y Bramón. Es el límite que usa este portal para recortar todas las demás capas. Sirve como referencia de consulta; no sustituye al límite legal oficial.",
+  "resumen": "El contorno del municipio Junín.",
+  "advertencia": "Es una referencia: no sustituye al límite legal oficial.",
   "version": "1.0.0",
   "created": "2026-12-14",
   "tema": "limites",

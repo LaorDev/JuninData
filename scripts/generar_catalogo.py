@@ -56,6 +56,7 @@ def describir(carpeta, paq):
             continue
         descargas.append({
             "nombre": rec["name"], "formato": rec["format"].upper(),
+            "titulo": rec.get("title"), "descripcion": rec.get("description"),
             "url": f"{URL_SITIO}/{ruta}/{rec['path']}",
             "ruta": f"{ruta}/{rec['path']}", "mediatype": rec.get("mediatype"),
             "bytes": (carpeta / rec["path"]).stat().st_size,
@@ -69,6 +70,7 @@ def describir(carpeta, paq):
     return {
         "id": paq["name"], "tema": tema, "tema_titulo": TEMAS.get(tema, tema),
         "titulo": paq["title"], "descripcion": paq["description"],
+        "resumen": paq.get("resumen"), "advertencia": paq.get("advertencia"),  # textos cortos de la tarjeta
         "estado": paq["estado"], "version": paq.get("version"),
         "creado": paq["created"], "palabras": paq.get("keywords", []),
         "licencias": [{"id": lic["name"], "titulo": lic.get("title", lic["name"]),

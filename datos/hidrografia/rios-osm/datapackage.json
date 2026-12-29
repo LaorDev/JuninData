@@ -3,6 +3,8 @@
   "name": "rios-osm",
   "title": "Ríos y quebradas de Junín (OpenStreetMap)",
   "description": "Ríos y quebradas del municipio Junín con sus nombres (Carapo, Quinimarí, La Lejía y otros), dibujados por la comunidad de OpenStreetMap. Es la referencia principal de hidrografía de este portal. Incluye una franja de 200 m alrededor del municipio para no dejar fuera los ríos que marcan su límite, como el Quinimarí. Algunas quebradas pequeñas todavía no están dibujadas; si conoces una, puedes agregarla en OpenStreetMap.",
+  "resumen": "Ríos y quebradas de Junín, con sus nombres.",
+  "advertencia": "Algunas quebradas pequeñas todavía no están dibujadas.",
   "version": "1.0.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",

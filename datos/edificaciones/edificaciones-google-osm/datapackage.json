@@ -3,6 +3,8 @@
   "name": "edificaciones-google-osm",
   "title": "Edificaciones de Junín detectadas en imágenes de satélite",
   "description": "Unas 43.400 edificaciones del municipio Junín (viviendas, edificios, galpones y otras construcciones), representadas por el contorno de su techo. Las detectó de forma automática un modelo de inteligencia artificial de Google (Open Buildings) sobre imágenes de satélite de 2023, y en este proyecto se revisaron con otras imágenes satelitales para eliminar detecciones dudosas, objetos muy pequeños como kioscos o estatuas, y para unir edificios grandes que aparecían partidos. Es una aproximación útil para contar construcciones o estudiar zonas expuestas a riesgos, pero no es un catastro: algunas edificaciones pueden faltar o aparecer unidas.",
+  "resumen": "Casas, edificios y otras construcciones de Junín vistas desde satélite.",
+  "advertencia": "Es una aproximación, no un catastro: pueden faltar edificaciones o aparecer unidas.",
   "version": "1.2.0",
   "created": "2026-12-14",
   "descargado": "2026-12-14",

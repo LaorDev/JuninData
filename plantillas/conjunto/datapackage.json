@@ -3,6 +3,8 @@
   "name": "nombre-de-la-carpeta",
   "title": "Título claro del conjunto",
   "description": "Qué contiene, de dónde sale, de qué fecha es y para qué sirve. Menciona sus limitaciones.",
+  "resumen": "Una frase corta y sin términos técnicos: qué muestra el mapa.",
+  "advertencia": "La limitación más importante, en una frase. Se ve siempre en el sitio. Borra el campo si no hace falta.",
   "version": "1.0.0",
   "created": "AAAA-MM-DD",
   "tema": "limites",
